@@ -1,0 +1,29 @@
+{
+  "run_id": "phase5-multiconfig-sd-001",
+  "model": "1+1D normal-ordered real scalar lambda(t) phi^4",
+  "units": "hbar=c=1",
+  "mass": 1.0,
+  "length": 20.0,
+  "momentum_cutoff_K": 1,
+  "retained_momentum_indices": [-1, 0, 1],
+  "lambda0": 0.1,
+  "pulse_duration_T": 1.0,
+  "pulse": "lambda(t)=lambda0*sech(t/T)^2",
+  "initial_state": "free Gaussian vacuum",
+  "normal_ordering": "free mass-m vacuum with same finite-mode regulator",
+  "fock_cutoff_primary": 8,
+  "fock_cutoff_crosscheck": 10,
+  "integrator": "DOP853",
+  "rtol": 2e-9,
+  "atol": 2e-11,
+  "max_step": 0.02,
+  "time_stencils": [0.0125, 0.00625, 0.003125],
+  "spatial_finite_difference_crosscheck_a": 0.1,
+  "spatial_derivative_primary": "spectral derivative in retained Fourier modes",
+  "event_configurations": {
+    "A_reference": [[1.0, 0.0], [0.5, 1.0], [-0.5, 2.0], [-1.0, 3.0]],
+    "B_reordered_times": [[1.1, 0.7], [0.2, 1.4], [-0.9, 2.7], [-0.3, 4.1]],
+    "C_shifted_space": [[0.9, -0.5], [-0.7, 0.8], [0.4, 2.1], [-0.1, 3.4]]
+  },
+  "scope": "three noncoincident all-forward configurations; event 1 is latest; other insertion time orderings differ; finite volume and finite mode/Fock projection"
+}
