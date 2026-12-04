@@ -4,7 +4,7 @@
   "task_id": "20261205-phase4-phase6-provenance-recovery",
   "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
   "task_brief_path": "provenance/20261205-phase4-phase6-provenance-recovery.md",
-  "task_brief_sha256": "9bacf8409734eebf0296884976561365567b18bb27c174191e80697016ccf522",
+  "task_brief_sha256": "bbd67890a2a7ab2c90f528d238c0086da470ad16fb8a711fd6daa5fa2c1d8cb5",
   "central_repository": "lm846802297-bit/high-energy-theory-research",
   "central_commit_sha": "14155487afc075d301fa7f6cf452c7bff137e869",
   "lock_file_path": "research/standards-lock.yaml",
