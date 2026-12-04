@@ -1,5 +1,20 @@
 # Phase IV / Phase VI / Phase VI-A / Phase VII Provenance Integrity Audit
 
+> **Superseded by the original Library snapshot recovery completed on 2026-12-05.**  
+> This audit records an earlier comparison between historical run hashes and later Git text-projection copies. The original byte-exact Library snapshots have since been materialized into the ChatGPT Linux container and verified against the historical SHA-256 records. The earlier mismatches therefore do not indicate missing or corrupted original execution files. See [Phase IV–VI Historical Provenance Recovery Results](PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md) and [merged recovery PR #16](https://github.com/lm846802297-bit/non-gaussian-multiparticle-production/pull/16).
+>
+> Updated disposition:
+> - Phase-IV high-precision and multi-configuration computational inputs, environments, manifests, and native outputs are recovered. Only two exact historical theory-note revisions remain unavailable.
+> - Phase-V multi-configuration bundle is fully recovered (18/18).
+> - Phase-VI core execution source, test, environment, manifest, dependency source, test log, and primary numerical outputs are recovered. Two supplementary files remain unlocated: `all16-n8-hhalf.json` and `quick-n6.json`.
+> - Phase-VI-A final computational bundle is recovered (28/28 final checksum entries). Its duplicate manifest entry is a harmless duplicate in the historical checksum list; the final test-output snapshot supersedes the preliminary empty-file checksum variant.
+> - Phase-VI and VI-A calculations do not need to be rerun.
+> - The remaining infrastructure task is byte-preserving Git archival of the recovered raw snapshots. A prior attempt through the Files text-read projection failed; do not treat those projected copies as exact archives.
+> - Phase-VII PR #8 remains incomplete and is a separate archive task.
+>
+> The hash mismatch tables below remain useful as evidence of why current Git text-projection copies cannot substitute for the original Library raw files. They are not the current status of computational provenance.
+>
+
 **Audit date:** 2026-12-05  
 **Scope:** merged Phase-IV source/SD-result archives (PR #5), open Phase-VI all-CTP archive (PR #6), Phase-VI-A cutoff extension (PR #7), and Phase-VII cutoff/Fock summary (PR #8).  
 **Disposition:** historical numerical files preserved; source-to-result byte-level provenance is not verified.
