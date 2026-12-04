@@ -1,0 +1,186 @@
+{
+  "run_id": "phase6-kcut-extension-001",
+  "date": "2026-12-05",
+  "original_final_checksum_list": {
+    "path": "provenance/phase6a-original-snapshot/SHA256SUMS-final.txt",
+    "sha256": "bb633dfe716c968c35198a1b0db51fc968d1ec2a03020649efc4948dc24629e8",
+    "git_blob_sha1": "7e5ee25fb18d3ce9c265d4949fa0589582a3998c",
+    "checksum_lines": 28,
+    "unique_paths": 27,
+    "duplicate_checksum_line": "results/phase6-kcut-extension-001/run-manifest.json"
+  },
+  "recovered_checksum_list": {
+    "path": "results/phase6-kcut-extension-001/SHA256SUMS.txt",
+    "git_blob_sha1": "09a3c77658b5b8202859a705d34a67107cec68fc",
+    "unique_paths": 27,
+    "remappings": {
+      "STATUS.md": "provenance/phase6a-original-snapshot/STATUS.md",
+      "RESEARCH_LOG.md": "provenance/phase6a-original-snapshot/RESEARCH_LOG.md",
+      "src/sd_residual.py": "provenance/phase6a-original-snapshot/src/sd_residual.py"
+    },
+    "aliases": [
+      {
+        "path": "results/phase6-kcut-extension-001/K4-N5-exploratory.json",
+        "same_bytes_as": "results/phase6-kcut-extension-001/K4-N5-matched-loose.json",
+        "sha256": "9a05f1237feb381ec3fe18b213148be1ccea9611e2b76d884576b07a484e84d70",
+        "git_blob_sha1": "1810a88582244f01f8017bc2a559e7b79850733a"
+      },
+      {
+        "path": "results/phase6-kcut-extension-001/K1-N5-reference.json",
+        "same_bytes_as": "results/phase6-kcut-extension-001/K1-N5-cached-tight.json",
+        "sha256": "09ecc638a63539e58e08f070e6d8a591f48d0826020cb24bb6c38667b93fd34c",
+        "git_blob_sha1": "fc961c0630d20f4175cf7766cea190b1dc09b6f5"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "theory/12-momentum-cutoff-and-fock-convergence.md",
+      "sha256": "c33c32f9f270e07846ac0277be05a3172bc82c1661cc7bd1fbd5b8d3fe11a895",
+      "git_blob_sha1": "ee80fde8ee8bb84fef9836600cce755a90b567be"
+    },
+    {
+      "path": "provenance/phase6a-original-snapshot/STATUS.md",
+      "original_path": "STATUS.md",
+      "sha256": "70abb9bee85ed0f758f785567303ecb1dcea3b8e0dcd6a26cf1f82bb3ced6723",
+      "git_blob_sha1": "c51cd01efb49c3a68ab8f8c517722118266bfaf5"
+    },
+    {
+      "path": "provenance/phase6a-original-snapshot/RESEARCH_LOG.md",
+      "original_path": "RESEARCH_LOG.md",
+      "sha256": "26bdea4a37063494e1fe5b903b8ab3efe6f61810013068b34c4b052f6aabb4ee",
+      "git_blob_sha1": "0a6053d1b6f95cfc9408cc1e23d9ace01050432a"
+    },
+    {
+      "path": "provenance/phase6a-original-snapshot/src/sd_residual.py",
+      "original_path": "src/sd_residual.py",
+      "sha256": "dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda",
+      "git_blob_sha1": "aad6269535887e4c814813da60ae30cf6b63638d"
+    },
+    {
+      "path": "src/sd_residual_cached.py",
+      "sha256": "878a48bfb2ab59b38f493ceab8521738170908bc1e4bd534acf678e5aeed1052",
+      "git_blob_sha1": "b730506b298cb664d701889b179249888cb1e8f5"
+    },
+    {
+      "path": "src/build_phase6_manifest.py",
+      "sha256": "b84461e65d50e01260288f8490fc3b8f8d44f3a99aa9b6a9588d45111dc7fb74",
+      "git_blob_sha1": "de71e2cbdd4ea6e31fcbd62b58a8688630c604df"
+    },
+    {
+      "path": "tests/test_phase6_extended_scan.py",
+      "sha256": "499d6e55a202dbeb32a18b48c197a5695033550b73acdf2b8d5adfd517f4a33c",
+      "git_blob_sha1": "81051eda2e2ded58d8dbdf57509823bd80c921b0"
+    },
+    {
+      "path": "provenance/phase6-extension-environment.txt",
+      "sha256": "2deab68bc4ef5128c9f2ea8835efecc3a3acffdeed747e18f5597ff8e82f59f9",
+      "git_blob_sha1": "ba39361c38c8bb758838da288b4394bd925ce7bf"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K1-N5-cached-tight.json",
+      "sha256": "09ecc638a63539e58e08f070e6d8a591f48d0826020cb24bb6c38667b93fd34c",
+      "git_blob_sha1": "fc961c0630d20f4175cf7766cea190b1dc09b6f5"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K1-N5-matched-loose.json",
+      "sha256": "93a43666de04e7ccfa934f53382f0bea84a876dbb0063b23419b8d777d8feabf",
+      "git_blob_sha1": "497aa55999bd084ced0d426ab45607f3d6563d82"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K1-N5-reference.json",
+      "sha256": "09ecc638a63539e58e08f070e6d8a591f48d0826020cb24bb6c38667b93fd34c",
+      "git_blob_sha1": "fc961c0630d20f4175cf7766cea190b1dc09b6f5"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K2-N5-matched-loose.json",
+      "sha256": "bab3bdf2cefe6ef14df0d312b6f930db738a74a57f7d07476350a1cfd389b012",
+      "git_blob_sha1": "f604f2de100d8becb50309a2a3069eefe530fc34"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K2-N5-reference.json",
+      "sha256": "92dd59837ee5036cf8ec80985d7a228e347e6d368fb8d32f3c759ad3ac390291",
+      "git_blob_sha1": "307d0159e8a3ea680c38ac8a0a0ddbef2bab787a"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K3-N5-matched-loose.json",
+      "sha256": "6ead44c419db939cacdc65b65a8b0f7dee8e9f0c36be142d06f71d1dcdda6b15",
+      "git_blob_sha1": "de1a56d62a53938f581ac42186873aa9037e566a"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K3-N5-reference.json",
+      "sha256": "e43c200097edc12c7544424463487e2627f8eef18029cf89a4af304a6464973c",
+      "git_blob_sha1": "b4f8d7c9ddfb4c2443a7c088dea0e6aaf01c4ff1"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K3-N6-h0p003125.json",
+      "sha256": "a52de594b2a885da2fce5487c0d110a7a5043e19f37d2767d9b86176ec1c6a53",
+      "git_blob_sha1": "9847d0fa6e107c006e0adf3ef656fb68146c7ad8"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K3-N6-h0p00625.json",
+      "sha256": "cf17d8eabbee8551b3c4f0bb9c3f84d246a7e866393b4828a662ef5ee4239567",
+      "git_blob_sha1": "be9779f645367b9351bb0640942b440ad13b3834"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N4-h0p003125.json",
+      "sha256": "eaa724862b857c1e1af83100be1bd5c35ce6d5c48f5abecdac5afd946a2e8bf9",
+      "git_blob_sha1": "8cc13e32eb1cfc4b83f70b49e81361357874cf69"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N4-h0p00625.json",
+      "sha256": "0c287d5b2c8bab7388ff5884ae855c2e8006ed5406babf160cc6b86a03ae3837",
+      "git_blob_sha1": "7d68d1fd5933de11fa94fc801f2db3afe54ae149"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N5-exploratory.json",
+      "sha256": "9a05f1237feb381ec2357b213148be1ccea9611e2b76d884576b07a484e84d70",
+      "git_blob_sha1": "1810a88582244f01f8017bc2a559e7b79850733a"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N5-h0p003125.json",
+      "sha256": "94f6b6885fc142632dae1e8724e1ed19f79e2724fa91ac1906e0b45984225c76",
+      "git_blob_sha1": "a069f2b86df34730c329618d4f3f3d75cba3e367"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N5-h0p00625.json",
+      "sha256": "3fe136ff9be00448b430d71f3851319f8584ca8f65df1bdc11b536b5cb0ef1f8",
+      "git_blob_sha1": "8f98daf4a478baeb13af98b440a098e69890ebe4"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/K4-N5-matched-loose.json",
+      "sha256": "9a05f1237feb381ec2357b213148be1ccea9611e2b76d884576b07a484e84d70",
+      "git_blob_sha1": "1810a88582244f01f8017bc2a559e7b79850733a"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/run-manifest.json",
+      "sha256": "5273c2e27cfc9a5c2ee2df13029ba3b5dc2eafe0b2c62f4f30b2b44dc1ee73d1",
+      "git_blob_sha1": "85626af20667bcf18feaed9728494f5bdcad2af3"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/summary.json",
+      "sha256": "b4ec007640bc4b5a8b4117a2f2bf80cc6e65a08c3129a4cb8a310908914a6996",
+      "git_blob_sha1": "39136e5136f8fe70d08a12c316d1e8cf349dc68f"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/test-output.txt",
+      "sha256": "ce090ef4d0d085c9440a356c5c02d364968177555c9523d12ea5dfad3dc595a9",
+      "git_blob_sha1": "23196cb32f3b98e018451db97fdce780fa2c6bde"
+    },
+    {
+      "path": "results/phase6-kcut-extension-001/summary.md",
+      "sha256": "3d45e838389aaf2cae9f31ecfa5cc1d9a04184d98c2dc2aa6594b2043d190f6f",
+      "git_blob_sha1": "5c120007d56e593001cd482ea87155e2801fe92f"
+    }
+  ],
+  "independent_test_replay": {
+    "command": "python3 tests/test_phase6_extended_scan.py -v",
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "stdout_sha256": "d1cbc5f003f721467eaaa6e4a8944869a924233ae62f7729f517e44534f7914e",
+    "stdout_git_blob_sha1": "2d7da04aa5f9c86248921b7d5499262c6cacb5e7",
+    "environment_sha256": "61bbdb435de3143bac5ce2af12549678a970de951d36bdcdcce05b40cc2e7101",
+    "environment_git_blob_sha1": "5d26c1400ab8af21003193c36fb281803b23583c",
+    "recalculated_scientific_results": false
+  }
+}

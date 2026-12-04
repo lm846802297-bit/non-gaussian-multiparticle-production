@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Current phase
 
-Phase IV–VI raw snapshots are now preserved in the byte-verified Git archive merged to main by PR #19. Phase VI's exact source, tests, original environment, run manifest, and primary outputs are restored in the Phase-VI integration branch; two supplementary outputs remain unavailable. Phase VI-A's original snapshot is hash-verified and its integration is next. Phase VII's source/test/native-output archive remains incomplete. No recovered scientific calculation requires rerunning.
+Phase IV–VI raw snapshots are now preserved in the byte-verified Git archive merged to main by PR #19. Phase VI's exact source, tests, original environment, run manifest, and primary outputs are restored in the Phase-VI integration branch; two supplementary outputs remain unavailable. Phase VI-A's original snapshot is now integrated with exact-byte provenance and a separate 6/6 regression replay. Phase VII's source/test/native-output archive remains incomplete. No recovered scientific calculation requires rerunning.
 
 ## Completed
 
@@ -64,6 +64,21 @@ PR #6 remains Draft pending the two supplementary Phase-VI outputs or an explici
 - All 18 restored Git blob IDs match the local git hash-object values.
 - Replayed the combined Phase-IV/V/VI regression suite from the exact recovered source and data: 20/20 tests passed in ChatGPT Linux. This replay performed no Hamiltonian evolution or numerical integration.
 - The original run environment remains the Intel Xeon Platinum 8573C snapshot. The independent replay environment (AMD EPYC 9V74, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0) is separately recorded.
+## Phase VI-A — extended K and Fock-cutoff study
+
+- Matched all-forward scan at common Nmax=5, K=1..4: the sequence is nonmonotonic. The K=4 values are |F4c|=3.92867110e-5 and |S4c|=2.88171695e-3.
+- K=3 Fock refinement Nmax=5 to 6 changes |F4c| by 0.1269%, |M33| by 0.00256%, and |S4c| by 0.00256%. Halving h from 0.00625 to 0.003125 lowers the relative SD residual from 2.65531e-5 to 7.15760e-6.
+- K=4 Fock refinement Nmax=4 to 5 changes |F4c| by 0.4333%, |M33| by 0.1380%, and |S4c| by 0.1379%. The Nmax=4 residual is about 2.70e-3; Nmax=5 lowers it to about 1.30e-5.
+- At K=4, Nmax=5, the h-refinement residual changes from 1.30105e-5 to 1.40361e-5. The SD residual remains time-stencil unconverged. K=4, Nmax=6 remains pending.
+- Six Phase-VI-A tests pass. The prefix-cache engine reproduces the original stored K=1, Nmax=5 observables exactly.
+
+## Phase VI-A exact-byte integration and independent replay — 2026-12-05
+
+- Preserved the 27 unique original checksum paths from the Phase-VI-A final manifest. The two identical K4-N5 JSON aliases share one exact Git blob; the repeated run-manifest checksum line remains in the original final manifest.
+- Preserved the exact original Phase-VI-A STATUS, RESEARCH_LOG, and Phase-IV reference source under provenance/phase6a-original-snapshot, so the current main-branch status/log and current src/sd_residual.py remain unchanged.
+- The recovered checksum list maps those three historical snapshots to their provenance paths and verifies all 27 unique original file hashes.
+- Replayed the Phase-VI-A regression suite from the exact recovered sources and data: 6/6 tests passed in ChatGPT Linux. No Hamiltonian evolution or scientific integration was rerun.
+- The original run environment (Intel Xeon Platinum 8573C, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0) and the independent replay environment (AMD EPYC 9V74, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0) are recorded separately.
 ## Remaining work
 
 - Locate the two supplementary Phase-VI outputs or retain their explicit missing-file disposition; they are not required by the 20-test regression suite.
@@ -78,4 +93,4 @@ PR #6 remains Draft pending the two supplementary Phase-VI outputs or an explici
 
 ## Scientific status
 
-The Phase-IV/V/VI raw archive is byte-verified in main. The Phase-VI core source/test/environment/manifest and 17 unique raw files are restored byte-exactly in the integration branch; two supplementary outputs remain unlocated. The Phase-VI momentum-mode scan remains unconverged; Phase VI-A integration and the Phase-VII source/native-output archive remain open. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
+The Phase-IV/V/VI raw archive is byte-verified in main. The Phase-VI core source/test/environment/manifest and 17 unique raw files are restored byte-exactly in the integration branch; two supplementary outputs remain unlocated. The Phase-VI momentum-mode scan remains unconverged; Phase VI-A is integrated; the Phase-VII source/native-output archive remains open. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.

@@ -47,3 +47,12 @@
 - Reconstructed the exact Phase-IV/V/VI regression tree and independently reran python3 -m unittest discover -s tests -v: 20/20 passed.
 - The replay used ChatGPT Linux, AMD EPYC 9V74 (5 visible vCPUs), Python 3.13.5, NumPy 2.3.5, and SciPy 1.17.0. It was a regression-test replay only; no scientific numerical integration or Hamiltonian evolution was rerun.
 - The earlier Git-content mismatch audit is superseded for the recovered Phase-VI files: the original Library bytes have been restored and the Git blob identities now match the local original files. The two missing supplementary outputs remain explicitly pending.
+
+## 2026-12-05 — Phase VI-A exact-byte integration and independent test replay
+
+- Restored the original Phase-VI-A sources, tests, environment, matched K/Fock results, run manifest, summary, test output, and theory note from the Library snapshot.
+- Preserved the exact historical STATUS.md, RESEARCH_LOG.md, and Phase-IV reference source under provenance/phase6a-original-snapshot; current main-branch documents and src/sd_residual.py remain unchanged.
+- The original final checksum list has 28 lines and 27 unique paths. The repeated run-manifest entry is retained. K4-N5-exploratory and K4-N5-matched-loose are byte-identical and share one Git blob; the original checksum list records both names.
+- Added a recovered checksum list with 27 unique paths and explicit path mappings for the three historical snapshot files. All original SHA-256 values match.
+- Replayed python3 tests/test_phase6_extended_scan.py -v from the exact recovered Phase-VI-A source/data: 6/6 passed. This was a regression-test replay only; no scientific numerical integration or Hamiltonian evolution was rerun.
+- The matched K=1..4 scan remains nonmonotonic. K=3 Fock/time refinement is validated at the recorded settings; K=4 Nmax=5 SD residual is not time-stencil converged and K=4 Nmax=6 remains pending.
