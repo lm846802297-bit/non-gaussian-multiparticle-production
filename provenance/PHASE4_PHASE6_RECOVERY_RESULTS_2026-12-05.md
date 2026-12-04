@@ -47,7 +47,7 @@ The recovered Library theory document `theory/10-multi-configuration-sd-validati
 
 **Disposition:** computational provenance for the four-configuration run is recovered. The unresolved item is the exact theory-note revision only. No recalculation is required.
 
-## 3. Phase VI all-16-CTP run — `phase6-ctp-sd-001`
+## 6. Phase VI all-16-CTP run — `phase6-ctp-sd-001`
 
 ### Exact execution files recovered
 
@@ -72,7 +72,7 @@ Result: 18 checksum entries match, 2 supplementary raw outputs remain unrecovere
 
 **Disposition:** exact source, test, environment, manifest, dependency, primary CTP outputs, K-scan outputs, and historical test log recovered. PR #6 remains Draft until the two supplementary outputs are located or formally classified as unavailable historical extras. No calculation is rerun.
 
-## 4. Phase VI-A K/Fock extension — `phase6-kcut-extension-001`
+## 7. Phase VI-A K/Fock extension — `phase6-kcut-extension-001`
 
 ### Exact execution files recovered
 
@@ -93,7 +93,7 @@ The reference dependency `src/sd_residual.py` matches the recovered Phase-IV sou
 
 **Disposition:** Phase VI-A computational provenance is recovered. PR #7 remains stacked on PR #6; its own source-to-result archive can be marked recovered once the exact recovered snapshots are committed to the repository. No recalculation is required.
 
-## 5. Consolidated recovery disposition
+## 8. Consolidated recovery disposition
 
 | Run bundle | Exact computational provenance | Remaining item | Recalculation |
 |---|---|---|---|
@@ -104,9 +104,9 @@ The reference dependency `src/sd_residual.py` matches the recovered Phase-IV sou
 
 No historical numerical value, original hash, run manifest, or checksum file was rewritten. These findings are based on original Library snapshots and exact-byte SHA-256 checks in the ChatGPT Linux container. They are not fresh test executions or new scientific calculations.
 
-## 6. Next actions
+## 9. Next actions
 
-1. Search the Library and Git history for the two supplementary Phase-VI raw outputs and the two historical theory-note revisions.
+1. Search the Library and Git history for the two supplementary Phase-VI raw outputs and the exact Phase-IV multi-configuration theory-note revision.
 2. Archive the recovered immutable source/test/environment/result snapshots under a dedicated repository recovery path with original relative paths and hashes; do not overwrite current main-branch code.
 3. Add a Phase-VI dependency-provenance supplement explicitly fingerprinting the recovered `src/sd_residual.py`.
 4. Update PR #6 and #7 descriptions with the recovered evidence. Keep PR #6 Draft until the two supplementary raw outputs are located or formally dispositioned; PR #7 remains dependent on PR #6.
