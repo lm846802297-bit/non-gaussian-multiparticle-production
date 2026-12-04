@@ -1,0 +1,40 @@
+{
+  "archive": "ngmp-canonical.tar.xz",
+  "format": "xz-compressed canonical recovery archive split into byte-preserving chunks",
+  "total_bytes": 66648,
+  "sha256": "16c5fc0dcb439b7e367036796cd98f9925f027856ec4c5d385ab8e075aa40271",
+  "chunks": [
+    {
+      "path": "provenance/raw-archives/phase4-phase6-2026-12-05/chunk-00.bin",
+      "bytes": 13330,
+      "sha256": "33ffd22dbb039ae2ec3fe18c08d41f10af32a5e42755f96cebc533e656f2e46a",
+      "git_blob_sha1": "a5f34a21025545da515b6f2b111a74186b4376b2"
+    },
+    {
+      "path": "provenance/raw-archives/phase4-phase6-2026-12-05/chunk-01.bin",
+      "bytes": 13330,
+      "sha256": "91256b79d795884d62003a1a80205c5431085d38cd71c23e9a32628c13ed26f7",
+      "git_blob_sha1": "e5e9e2b62b17408b885ae551acecc3773425eed1"
+    },
+    {
+      "path": "provenance/raw-archives/phase4-phase6-2026-12-05/chunk-02.bin",
+      "bytes": 13330,
+      "sha256": "e83e2b21e0d254c1c13b932ac23bdaa33c9a274521a75e09366bc6c702aff30d",
+      "git_blob_sha1": "746483385b1b845a982b8bd21dba1d996b53842a"
+    },
+    {
+      "path": "provenance/raw-archives/phase4-phase6-2026-12-05/chunk-03.bin",
+      "bytes": 13330,
+      "sha256": "9b9844ac78389da3df1c3f71031b34732240fc0959c0c1a96d0317cdb07d2b38",
+      "git_blob_sha1": "48a6befb26e7c1d98c40c000e72373cffa980f2a"
+    },
+    {
+      "path": "provenance/raw-archives/phase4-phase6-2026-12-05/chunk-04.bin",
+      "bytes": 13328,
+      "sha256": "ac84b4d02f2e570c8a1a67fc19b87632f5a3c89d9ddd25b8aa750a823c48d19f",
+      "git_blob_sha1": "960363cbaf7c84df71ba18bfc9ebc1d785f74808"
+    }
+  ],
+  "reassembly": "concatenate chunk-00.bin through chunk-04.bin in order; then verify SHA-256 of reconstructed archive",
+  "status": "All five Git blob object IDs have been matched to local git hash-object outputs. GitHub round-trip content verification is pending."
+}
