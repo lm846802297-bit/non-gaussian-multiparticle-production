@@ -35,6 +35,17 @@
       "git_blob_sha1": "960363cbaf7c84df71ba18bfc9ebc1d785f74808"
     }
   ],
-  "reassembly": "concatenate chunk-00.bin through chunk-04.bin in order; then verify SHA-256 of reconstructed archive",
-  "status": "All five Git blob object IDs have been matched to local git hash-object outputs. GitHub round-trip content verification is pending."
+  "reassembly": "concatenate chunk-00.bin through chunk-04.bin in order",
+  "verification": {
+    "uploaded_commit": "17d86dd6fb1240badc70a3c617cc1c874cb9d704",
+    "github_round_trip": "PASS",
+    "per_chunk_checks": "5/5 byte lengths, SHA-256 values, and Git blob SHA-1 values match local originals",
+    "reconstructed_archive_sha256": "16c5fc0dcb439b7e367036796cd98f9925f027856ec4c5d385ab8e075aa40271",
+    "reconstructed_archive_bytes": 66648,
+    "canonical_archive_byte_comparison": "PASS",
+    "xz_integrity": "PASS",
+    "tar_entries": 161,
+    "regular_files": 121
+  },
+  "status": "Complete. All five chunks were fetched back from GitHub and verified; the reconstructed archive is byte-identical to the canonical local archive."
 }
