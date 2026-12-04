@@ -1,0 +1,16 @@
+Execution environment for phase5-multiconfig-sd-001
+
+OS: Debian GNU/Linux 13 (trixie)
+Kernel: Linux 6.18.57-x86_64
+Architecture: x86_64
+CPU: Intel Xeon Platinum 8573C
+Visible CPU count: 5
+Python: 3.13.5 (GCC 14.2.0)
+NumPy: 2.3.5
+SciPy: 1.17.0
+BLAS threads: 1 (OPENBLAS_NUM_THREADS=1)
+OMP threads: 1 (OMP_NUM_THREADS=1)
+Integrator: SciPy solve_ivp DOP853
+rtol=2e-9, atol=2e-11, max_step=0.02
+Model parameters: m=1, L=20, Kcut=1, lambda0=0.1, T=1, Nmax=8; one Nmax=10 cross-check.
+Source dependency: Phase-IV src/sd_residual.py, SHA-256 dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda
