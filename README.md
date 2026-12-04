@@ -6,7 +6,7 @@ Research archive for the study of dynamically generated connected four-point cor
 
 **Repository name:** `non-gaussian-multiparticle-production`  
 **Visibility:** public  
-**Status:** research bootstrap / theory development; no numerical result is claimed.
+**Status:** active finite-volume research. Phase I–V theory and numerical records are archived in main; Phase IV source-to-result provenance is under audit. Phase VI all-CTP validation and later cutoff studies remain in Draft PRs.
 
 ## Research question
 
@@ -46,7 +46,8 @@ where `N2_G` is the Wick reconstruction from all two-point contractions and `kap
 5. [Perturbative benchmark plan](theory/03-perturbative-benchmark.md)
 6. [Research status](STATUS.md)
 7. [Provenance and archival policy](provenance/README.md)
-8. [Bibliography](references/references.bib)
+8. [Phase IV / Phase VI provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
+9. [Bibliography](references/references.bib)
 
 ## Research workflow
 
@@ -69,4 +70,4 @@ No result is considered complete merely because code runs. Every numerical resul
 
 ## Scientific status boundary
 
-This bootstrap contains a research plan, a preliminary literature map, and derivation notes. It contains no completed numerical calculation, no validated non-Gaussian spectrum, and no claim that the proposed novelty gap is conclusively established. The literature audit must be extended before manuscript submission.
+The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and all-forward connected four-point Schwinger-Dyson validation. Phase IV raw outputs remain archived while their source/test/environment hash linkage is recovered. Phase VI all-CTP and larger-cutoff work remains in Draft PRs. Momentum-cutoff convergence and continuum/infinite-volume extrapolation are still open.
