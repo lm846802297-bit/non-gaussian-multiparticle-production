@@ -1,0 +1,42 @@
+{
+  "record_type": "task_provenance",
+  "provenance_version": "1.0.0",
+  "task_id": "20261205-phase4-phase6-provenance-recovery",
+  "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
+  "task_brief_path": "provenance/20261205-phase4-phase6-provenance-recovery.md",
+  "task_brief_sha256": "85f7874b9b534c77899f58461182886a75a0c8c81b03363fce8c3d3183fc5e06",
+  "central_repository": "lm846802297-bit/high-energy-theory-research",
+  "central_commit_sha": "14155487afc075d301fa7f6cf452c7bff137e869",
+  "lock_file_path": "research/standards-lock.yaml",
+  "lock_file_sha256": "087904f8eaf0d25cf5e0605d6a73dbda03284f1bf0d9cad0e29b68c880a5d3a8",
+  "applied_profiles": [
+    "core-governance",
+    "research-compute",
+    "task-handoff",
+    "scientific-diff",
+    "research-quality-gate",
+    "calculation-result-archive",
+    "rcrps-v1.0.1",
+    "git-review-and-merge"
+  ],
+  "project_extensions": [
+    {
+      "path": "AGENTS.md",
+      "scope": "Project-specific QFT/CTP conventions, task handoff, provenance and scientific validation instructions."
+    },
+    {
+      "path": "provenance/README.md",
+      "scope": "Project-specific immutable run bundles, native outputs, environment and input fingerprints."
+    }
+  ],
+  "acceptance_criteria": [
+    "For each in-scope historical run, recover the exact source, test, environment, configuration, native output, run-manifest and checksum bytes wherever the original snapshot exists.",
+    "Verify recovered bytes against the original SHA-256 entries; do not replace historical hashes with hashes of different file revisions.",
+    "Identify and fingerprint the complete local source dependency closure for Phase VI and Phase VI-A; any missing execution-time dependency remains explicitly unresolved.",
+    "Check every checksum path for presence, uniqueness and exact byte identity; preserve historical duplicate entries and document them rather than silently rewriting the original checksum list.",
+    "Preserve all original numerical values and test logs; do not rerun a calculation when the exact source, inputs, environment and native outputs are recoverable.",
+    "If any required computational artifact cannot be recovered, create a new immutable run ID and record actual source commit, dependency hashes, inputs, environment, hardware, parameters, native outputs, tests, convergence and independent physical checks.",
+    "Keep PRs #6 and #7 Draft until their applicable provenance and dependency-closure gates pass.",
+    "Make no continuum or infinite-volume claim from these finite-volume, finite-mode records."
+  ]
+}
