@@ -144,8 +144,10 @@ Reproduction commands: `sha256sum -c SHA256SUMS.txt` from the run-bundle root, p
 
 The original Library snapshots have now been materialized and byte-hashed. See [PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md](PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md) for the complete per-file record.
 
+- Phase-IV initial composite-source diagnostic: 21/25 checksum entries match. Exact source, tests, environment, manifest, configuration, raw outputs, logs, and theory notes are recovered; four generated `.pyc` cache files are absent.
 - Phase-IV high-precision run: 19/20 checksum entries match; source, tests, environment, manifest, configuration, numerical outputs, logs, and plotting artifacts are exact. One historical theory-note snapshot remains missing.
 - Phase-IV multi-configuration run: 12/13 checksum entries match; source, tests, environment, manifest, and all four configurations/refinements are exact. One historical theory-note revision remains unresolved.
+- Phase-V multi-configuration run: all 18 checksum entries match, including exact source, tests, environment, manifest, theory note, status/log records, and native outputs.
 - Phase-VI all-CTP run: 18 checksum entries match; exact source, tests, environment, manifest, imported Phase-IV dependency, test log, primary CTP outputs, and K-cut scan outputs are recovered. Two supplementary raw outputs remain unlocated; the checksum list repeats the summary path.
 - Phase-VI-A K/Fock extension: all 28 final checksum entries match; source, cached engine, builder, tests, environment, run manifest, native outputs, summary, and final test log are recovered. The final checksum file has a duplicate run-manifest entry. The earlier empty-file test-output checksum is a superseded preliminary variant.
 
