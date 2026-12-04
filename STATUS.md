@@ -1,10 +1,10 @@
 # Research Status
 
-Last updated: 2026-11-22
+Last updated: 2026-12-05
 
 ## Current phase
 
-Phase IV: multi-configuration validation of the connected four-point Schwinger-Dyson equation in the finite-volume 1+1D normal-ordered time-dependent lambda(t) phi^4 model.
+Phase IV/V results are archived in main. A 2026-12-05 byte-level audit found source, test, environment, and raw-result hashes that do not match the current committed files. Phase VI all-CTP validation remains in Draft PR #6 with the same class of provenance mismatch. The immediate task is provenance recovery or a source-pinned rerun.
 
 ## Completed
 
@@ -27,8 +27,18 @@ Parameters: m=1, L=20, Kcut=1, lambda0=0.1, T=1, Nmax=8, h=0.003125, a=0.1; DOP8
 - Increasing Nmax from 8 to 10 changes F4c, M33, and source by less than 3e-9 relative.
 - Five multi-configuration tests pass.
 
+## Provenance integrity status — 2026-12-05
+
+The Phase-IV single-configuration and multi-configuration run manifests and external checksum files are internally consistent, but their recorded hashes do not match the current Git blob contents for the source, tests, environment records, and representative raw outputs. The Phase-VI PR #6 archive has mismatches in its source, tests, environment, run manifest, and raw outputs, plus a duplicate checksum entry.
+
+The exact run-time source/test/environment snapshots matching the recorded hashes are not present in the currently committed file history. Existing numerical outputs and historical test logs are preserved unchanged. Their source-to-result byte-level linkage is **pending recovery**. See [Phase IV / Phase VI Provenance Integrity Audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md).
+
+Do not replace old hashes with hashes of current files. Restore the exact run-time snapshots or create a new immutable, source-pinned run and regenerate the run manifest and checksums together. PR #6 remains Draft / unmerged until this gate is closed.
+
 ## Remaining work
 
+- Recover the exact Phase-IV source/test/environment snapshots or perform a new source-pinned Phase-IV run before treating the archived residuals as byte-aligned reproductions.
+- Recover or rerun the Phase-VI all-CTP calculation on an exact source-pinned revision before merging PR #6.
 - Repeat the six-field source and SD-residual test for additional CTP contour assignments.
 - Increase momentum-mode cutoff and assess Kcut convergence; current Phase-IV calculations use Kcut=1.
 - Extend from selected configurations to a structured four-coordinate spacetime grid.
@@ -37,4 +47,4 @@ Parameters: m=1, L=20, Kcut=1, lambda0=0.1, T=1, Nmax=8, h=0.003125, a=0.1; DOP8
 
 ## Scientific status
 
-The all-forward connected four-point SD equation has passed numerical consistency checks at four noncoincident configurations in a finite-volume, finite-mode Hamiltonian model. This does not yet establish the full CTP hierarchy or continuum limit. No final novelty claim is made.
+The main branch contains finite-volume, finite-mode all-forward SD results at four noncoincident configurations. Their numerical values remain archived as historical diagnostics while source-to-result hash linkage is pending recovery. The full all-16-CTP validation and larger momentum-cutoff scan remain in Draft PRs. Momentum-cutoff convergence and continuum/infinite-volume extrapolation remain open.
