@@ -18,3 +18,11 @@
 - Preserved all original numerical files and hashes. No hash was rewritten to make the current tree appear to match the old run.
 - Phase IV outputs remain historical diagnostics pending source-to-result recovery. Phase VI PR #6 remains Draft / unmerged. A new source-pinned run with a complete manifest is the recovery path if the original snapshots cannot be restored.
 - Detailed evidence: [PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md).
+
+
+## 2026-12-05 — Phase VI-A / Phase VII backlog review
+
+- Phase VI-A PR #7 was checked against its committed source, test, environment, run manifest, raw outputs, and SHA256 list. Multiple hashes do not match current Git content; its test-output hash describes an empty file while the committed file is 1,037 bytes. PR #7 remains Draft / unmerged.
+- Phase VII PR #8 was checked against its claimed archive. It currently contains only a summary, input, environment/source-manifest notes, and theory document; the referenced implementation source files, test file, raw result JSONs, run manifest, and SHA256 list are absent. PR #8 remains Draft / unmerged.
+- Both PRs depend on the Phase-VI parent PR #6, which remains under the same provenance hold.
+- Detailed hash and file-presence evidence is recorded in [PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md).
