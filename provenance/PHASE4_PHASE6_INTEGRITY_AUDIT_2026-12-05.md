@@ -101,7 +101,7 @@ The local bundle hash recorded in the PR body does not archive those source and 
 4. Keep Phase-VII PR #8 **Draft / unmerged** until all referenced source files, tests, native outputs, run manifest, and checksum manifest are committed.
 5. Do not replace the recorded hashes with hashes of the current files. That would assert that existing outputs were produced by code revisions for which no matching run record exists.
 6. Recovery must use a new immutable run ID if recalculation is required. Record the exact source commit, source and test SHA-256, input/configuration hashes, runtime/hardware, native outputs, test output, convergence checks, and independent physics checks. Generate the run manifest and external checksum file from the same frozen tree.
-7. The current ChatGPT Linux review environment could not resolve github.com for a fresh clone. No new Phase-IV or Phase-VI calculation or test run is claimed in this audit.
+7. The current ChatGPT Linux review environment could not resolve github.com for a fresh clone. No new Phase-IV, Phase-VI, Phase-VI-A, or Phase-VII calculation or test run is claimed in this audit.
 
 ## 7. Scope boundary
 
