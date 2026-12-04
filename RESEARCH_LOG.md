@@ -26,3 +26,15 @@
 - Phase VII PR #8 was checked against its claimed archive. It currently contains only a summary, input, environment/source-manifest notes, and theory document; the referenced implementation source files, test file, raw result JSONs, run manifest, and SHA256 list are absent. PR #8 remains Draft / unmerged.
 - Both PRs depend on the Phase-VI parent PR #6, which remains under the same provenance hold.
 - Detailed hash and file-presence evidence is recorded in [PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md).
+
+
+## 2026-12-05 — Phase IV–VI original Library snapshot recovery
+
+- Recovered the Phase-IV initial composite-source diagnostic from Library: 21/25 checksum entries match; exact source, tests, environment, run manifest, configuration, numerical outputs, logs, and theory notes match. Four generated Python bytecode cache files are absent.
+- Recovered the Phase-IV high-precision SD run: 19/20 entries match; exact computational files and native outputs match. One historical theory-note revision remains unavailable.
+- Recovered the Phase-IV multi-configuration run: 12/13 entries match; exact source, tests, environment, manifest, and all numerical configurations/refinements match. One theory-note revision remains unavailable.
+- Recovered Phase-V multi-configuration run: all 18 checksum entries match, including source, tests, environment, manifest, theory note, logs, and native outputs.
+- Recovered Phase-VI all-16-CTP source, tests, environment, manifest, Phase-IV dependency source, test log, primary CTP outputs, and K=1..3 scan outputs. Two supplementary outputs remain unlocated; the original checksum file repeats the summary entry.
+- Recovered Phase-VI-A K/Fock extension: all 28 final checksum entries match. The final checksum list repeats the run-manifest entry; an earlier checksum variant with an empty-file test-output hash is superseded by the final snapshot.
+- A GitHub write attempt through the Files text-read projection did not preserve raw-byte SHA-256. Those text-projected copies were excluded from the clean recovery PR. Original Library raw files remain canonical until a byte-preserving Git transfer passes post-write hash verification.
+- No recovered calculation was rerun. See [PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md](provenance/PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md) and merged PR #16.
