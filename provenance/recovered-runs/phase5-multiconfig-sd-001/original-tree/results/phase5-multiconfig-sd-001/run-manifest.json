@@ -1,0 +1,146 @@
+{
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python src/run_multiconfig_sd.py --config A_reference --output results/phase5-multiconfig-sd-001/reproduced-A_reference.json",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python src/run_multiconfig_sd.py --config B_reordered_times --output results/phase5-multiconfig-sd-001/reproduced-B_reordered_times.json",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python src/run_multiconfig_sd.py --config C_shifted_space --output results/phase5-multiconfig-sd-001/reproduced-C_shifted_space.json",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python src/run_multiconfig_sd.py --config B_reordered_times --nmax 10 --output results/phase5-multiconfig-sd-001/reproduced-B-Nmax10.json",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s tests -v"
+  ],
+  "event_configurations": {
+    "A_reference": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        -0.5,
+        2.0
+      ],
+      [
+        -1.0,
+        3.0
+      ]
+    ],
+    "B_reordered_times": [
+      [
+        1.1,
+        0.7
+      ],
+      [
+        0.2,
+        1.4
+      ],
+      [
+        -0.9,
+        2.7
+      ],
+      [
+        -0.3,
+        4.1
+      ]
+    ],
+    "C_shifted_space": [
+      [
+        0.9,
+        -0.5
+      ],
+      [
+        -0.7,
+        0.8
+      ],
+      [
+        0.4,
+        2.1
+      ],
+      [
+        -0.1,
+        3.4
+      ]
+    ]
+  },
+  "input_output_sha256": {
+    "RESEARCH_LOG.md": "de90a4ec4d6787a0ab791cb3e80cdac45cbef37d681fad34c973556705dc1865",
+    "STATUS.md": "3b790aa07a50e8d182543df08e46138dc134437ae62a8d96c85bf81952323737",
+    "provenance/phase5-environment.txt": "2bb5b220673cc73864cac9b7d62f7e104608ee6cffa8370d417bd64296e17a09",
+    "results/phase5-multiconfig-sd-001/config.json": "3d5b8e27fb9420b0e6a29efc3a5a06a7eefe12894d7ba65537ccaabdb3a09747",
+    "results/phase5-multiconfig-sd-001/multi-config-results.json": "50bc17effdbc6d2696092d8851dcf0a284f4913c09863cafc8e1f68103598f3e",
+    "results/phase5-multiconfig-sd-001/nmax10-B-reordered.json": "4729e97e8a03f7908bad3804281da7bff7acf48f81f2137ea9d4b52332efe3cc",
+    "results/phase5-multiconfig-sd-001/reproduced-A_reference.json": "850f24e7c66c3fde7a640ece1b7f9894ea74ab0ff8b645482c4a288a79f2d3db",
+    "results/phase5-multiconfig-sd-001/reproduced-B-Nmax10.json": "217a36cc55afc3d300c13d9a14633824b5a983397834248b0dc61f4d20d64591",
+    "results/phase5-multiconfig-sd-001/reproduced-B_reordered_times.json": "0d7a703fc210ee0cffdbe6b546715151029088a492db271216e3585e0b5621b9",
+    "results/phase5-multiconfig-sd-001/reproduced-C_shifted_space.json": "109eb0cdd1dd0a20c1879e50f850decd46aa33f71189c28f5e8e052e8935764f",
+    "results/phase5-multiconfig-sd-001/summary.txt": "dd13a654ee2dec42a27037666086140c74ebdbcd39a5bf77ae2a6d94f2672c3f",
+    "results/phase5-multiconfig-sd-001/test-output.txt": "b7c3ae0bfe71fddb076912ed1f82938ff760b0ca7a9f747580b95fc766f731e7",
+    "src/run_multiconfig_sd.py": "5f8946563b027c09f5390c916626ddd6984f8b16bc6c57b746966f9601b529c4",
+    "src/sd_residual.py": "dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda",
+    "tests/test_multiconfig_results.py": "0fbbd9addea486aa3aab7632f795efe5b14eea66eaa32c064679fef4bccffda2",
+    "tests/test_sd_residual.py": "f884156f495a8df952218392fdab095d7e288507d4a9f2d5290f84deecb21a5b",
+    "theory/10-multi-configuration-sd-validation.md": "0817ec2f4537e83b94ac8a0e6857bea7e21e1f65250d62547315a0d49077b0b7"
+  },
+  "model": {
+    "Kcut": 1,
+    "L": 20.0,
+    "T": 1.0,
+    "dimension": "1+1",
+    "field": "real scalar",
+    "fock_cutoff_crosscheck": 10,
+    "fock_cutoff_primary": 8,
+    "initial_state": "free Gaussian vacuum",
+    "interaction": "lambda(t) phi^4 / 4! normal ordered with respect to free mass-m vacuum",
+    "m": 1.0,
+    "pulse": "lambda(t)=0.1 sech(t/T)^2",
+    "retained_modes": [
+      -1,
+      0,
+      1
+    ]
+  },
+  "numerics": {
+    "atol": 2e-11,
+    "integrator": "DOP853",
+    "max_step": 0.02,
+    "primary_spatial_derivative": "spectral retained-mode derivative",
+    "rtol": 2e-09,
+    "spatial_fd_a": 0.1,
+    "time_stencils": [
+      0.0125,
+      0.00625,
+      0.003125
+    ]
+  },
+  "run_id": "phase5-multiconfig-sd-001",
+  "runtime": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "cpu_count": 5,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "processor": "",
+    "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+    "scipy": "1.17.0"
+  },
+  "scope": "three selected noncoincident all-forward configurations at finite L and Kcut=1; not all CTP branches, not a dense spacetime grid, no continuum/infinite-volume extrapolation",
+  "source_hashes": {
+    "RESEARCH_LOG.md": "de90a4ec4d6787a0ab791cb3e80cdac45cbef37d681fad34c973556705dc1865",
+    "STATUS.md": "3b790aa07a50e8d182543df08e46138dc134437ae62a8d96c85bf81952323737",
+    "src/run_multiconfig_sd.py": "5f8946563b027c09f5390c916626ddd6984f8b16bc6c57b746966f9601b529c4",
+    "src/sd_residual.py": "dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda",
+    "tests/test_multiconfig_results.py": "0fbbd9addea486aa3aab7632f795efe5b14eea66eaa32c064679fef4bccffda2",
+    "tests/test_sd_residual.py": "f884156f495a8df952218392fdab095d7e288507d4a9f2d5290f84deecb21a5b"
+  },
+  "status": "completed_three_configurations",
+  "validation": {
+    "combined": "12 passed",
+    "fock_crosscheck": "B configuration Nmax=8 vs 10; F4c/M33/source changes below 8e-9",
+    "hamiltonian_hermiticity_error": 2.7755575615628914e-17,
+    "phase4_tests": "6 passed",
+    "phase5_tests": "6 passed",
+    "standalone_reproduction": "A/B/C Nmax=8 results match aggregate exactly",
+    "vacuum_norm": 1.0000000000000016
+  }
+}
