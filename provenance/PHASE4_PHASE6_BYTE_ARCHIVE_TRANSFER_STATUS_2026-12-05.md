@@ -4,9 +4,7 @@ Date: 2026-12-05
 Branch: `provenance/phase4-phase6-byte-recovery-20261205`
 Base: `main` at `22bd6b5f6a7b1c12907bc25c7ea722101a6d11c6`
 
-## Transfer status
-
-<badge>Complete</badge>
+Status: **Complete**
 
 The canonical raw recovery archive is uploaded to this repository and has passed a full GitHub round-trip verification.
 
