@@ -160,3 +160,8 @@ No recalculation is required for recovered computational bundles. Historical sou
 - Do not rerun calculations whose exact source, inputs, environment, and native outputs are recovered.
 - If a required snapshot cannot be recovered, create a new immutable run ID and record its actual source commit, complete dependency hashes, inputs, environment, hardware, parameters, native outputs, tests, convergence checks, and independent physical validation.
 - Do not merge PR #6 or #7 until their applicable source-to-result and dependency-provenance gates are closed.
+
+
+## Git archive integration status
+
+The original Library raw-file snapshots are verified and preserved. A trial GitHub write using the Files text-read projection failed post-write SHA-256 verification; those text-projected copies were excluded from this clean branch. The clean recovery PR contains only task metadata and audit documentation, not a claim that raw snapshots have been copied into Git. A byte-preserving transfer path must pass post-upload hash verification before any recovered bundle is accepted as Git-archived.
