@@ -6,7 +6,7 @@ Research archive for the study of dynamically generated connected four-point cor
 
 **Repository name:** `non-gaussian-multiparticle-production`  
 **Visibility:** public  
-**Status:** active finite-volume research. Phase I–V theory and numerical records are in main; original Phase-IV/V execution snapshots and Phase-VI/VI-A core snapshots have been recovered from Library and hash-verified. Byte-preserving Git archive integration remains pending. Phase VI / VI-A validation and Phase VII cutoff studies remain in Draft PRs.
+**Status:** active finite-volume research. Phase I–V and Phase VI core theory/numerical records are in main; the Phase IV–VI raw archive has been merged and byte-verified. Phase VI exact source/test/manifest and primary outputs are restored in its integration branch, with two supplementary outputs still unavailable. Phase VI-A and Phase VII integration remain in Draft PRs.
 
 ## Research question
 
@@ -70,4 +70,4 @@ No result is considered complete merely because code runs. Every numerical resul
 
 ## Scientific status boundary
 
-The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and all-forward connected four-point Schwinger-Dyson validation. Phase IV/V and Phase VI/VI-A original raw snapshots are hash-verified in Library; byte-preserving Git archival is pending. Phase VI still has two supplementary outputs unlocated. Phase VII remains Draft until its source, tests, raw outputs, and run manifests are archived. Momentum-cutoff convergence and continuum/infinite-volume extrapolation are still open.
+The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and connected four-point Schwinger-Dyson validation. The Phase IV–VI raw archive is byte-verified in Git. Phase VI core source/test/manifest and primary outputs are restored; two supplementary outputs remain unavailable. Phase VI-A's exact snapshot is recovered and awaits branch integration. Phase VII remains Draft until its source, tests, raw outputs, and run manifests are archived. Momentum-cutoff convergence and continuum/infinite-volume extrapolation remain open.

@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Current phase
 
-Phase IV, Phase V, Phase VI core, and Phase VI-A execution snapshots have been recovered from the original Library raw files and checked against their recorded SHA-256 values. A byte-preserving Git archive transfer remains pending. Phase VI has two supplementary raw outputs still unlocated; Phase VII PR #8 has an incomplete source/test/native-output archive. No recovered calculation requires rerunning.
+Phase IV–VI raw snapshots are now preserved in the byte-verified Git archive merged to main by PR #19. Phase VI's exact source, tests, original environment, run manifest, and primary outputs are restored in the Phase-VI integration branch; two supplementary outputs remain unavailable. Phase VI-A's original snapshot is hash-verified and its integration is next. Phase VII's source/test/native-output archive remains incomplete. No recovered scientific calculation requires rerunning.
 
 ## Completed
 
@@ -46,9 +46,27 @@ The earlier Git-blob mismatch audit correctly identified that current main-branc
 
 PR #6 remains Draft pending the two supplementary Phase-VI outputs or an explicit disposition. PR #7's own Phase-VI-A computational provenance is recovered but it remains stacked on PR #6. PR #8 remains Draft until its referenced source files, tests, native outputs, run manifest and checksum list are archived.
 
+## Phase VI — all-16 CTP and momentum-cutoff results
+
+- Configuration A: all 16 CTP components; maximum relative SD residual is 6.12712e-6 at Nmax=8 and 6.08935e-6 at Nmax=10.
+- Configuration C: all 16 CTP components; maximum relative SD residual is 6.29661e-6 at Nmax=8.
+- Largest-time identity residual of F4,c: 3.78e-17 absolute.
+- Complement-branch conjugation residual: zero at stored floating-point precision.
+- Nmax=8 to 10 maximum relative changes across branches: 1.56e-8 for F4,c, 1.67e-9 for M33, and 1.66e-9 for the composite source.
+- Free-vacuum F4,c is below 2e-17; maximum absolute SD residual is below 2.7e-12.
+- The all-forward K=1,2,3 scan is strongly nonmonotonic. It remains a finite-regulator result.
+
+## Phase VI exact-byte restoration and independent replay — 2026-12-05
+
+- Restored 18 original files to the Phase-VI branch: 17 unique computational files plus the original checksum list.
+- Original checksum list: 18/20 entries match; 17/19 unique paths are recovered. The two unavailable supplementary files are all16-n8-hhalf.json and quick-n6.json; the duplicate summary.json checksum line is preserved.
+- Added SHA256SUMS.recovered.txt for the 17 recovered unique run files. Original checksums were not rewritten.
+- All 18 restored Git blob IDs match the local git hash-object values.
+- Replayed the combined Phase-IV/V/VI regression suite from the exact recovered source and data: 20/20 tests passed in ChatGPT Linux. This replay performed no Hamiltonian evolution or numerical integration.
+- The original run environment remains the Intel Xeon Platinum 8573C snapshot. The independent replay environment (AMD EPYC 9V74, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0) is separately recorded.
 ## Remaining work
 
-- Establish a byte-preserving Git transfer path for the recovered Library raw bundles and verify every post-write SHA-256 before merge.
+- Locate the two supplementary Phase-VI outputs or retain their explicit missing-file disposition; they are not required by the 20-test regression suite.
 - Locate the two supplementary Phase-VI files or document their disposition without rerunning the core calculation.
 - Recover the exact historical theory-note revisions for the two Phase-IV run manifests; generated `.pyc` files are nonessential derived artifacts.
 - Complete the Phase-VII source, test, native-output, run-manifest, and checksum archive before merging PR #8.
@@ -60,4 +78,4 @@ PR #6 remains Draft pending the two supplementary Phase-VI outputs or an explici
 
 ## Scientific status
 
-The original Phase-IV/V finite-volume computational bundles and the Phase-VI/VI-A core bundles have source-to-result byte-level provenance verified against the original Library snapshots. The raw-byte Git archive is still pending. The Phase-VI momentum-mode scan remains unconverged; the Phase-VII archive is incomplete. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
+The Phase-IV/V/VI raw archive is byte-verified in main. The Phase-VI core source/test/environment/manifest and 17 unique raw files are restored byte-exactly in the integration branch; two supplementary outputs remain unlocated. The Phase-VI momentum-mode scan remains unconverged; Phase VI-A integration and the Phase-VII source/native-output archive remain open. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.

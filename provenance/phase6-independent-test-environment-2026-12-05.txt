@@ -1,0 +1,13 @@
+Phase VI independent test replay environment
+Date: 2026-12-05
+Execution environment: ChatGPT Linux container
+OS: Linux 6.18.64 x86_64, glibc 2.41
+Virtualization: KVM
+CPU: AMD EPYC 9V74 80-Core Processor (5 visible vCPUs)
+Python: 3.13.5 (GCC 14.2.0)
+NumPy: 2.3.5
+SciPy: 1.17.0
+Command: python3 -m unittest discover -s tests -v
+Scope: rerun of the archived Phase-IV/V/VI regression suite only; no scientific integration or Hamiltonian evolution was rerun.
+Result: 20 tests passed, 0 failed.
+Original run environment remains separately preserved in provenance/phase6-environment.txt (Intel Xeon Platinum 8573C, Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0).

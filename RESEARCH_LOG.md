@@ -38,3 +38,12 @@
 - Recovered Phase-VI-A K/Fock extension: all 28 final checksum entries match. The final checksum list repeats the run-manifest entry; an earlier checksum variant with an empty-file test-output hash is superseded by the final snapshot.
 - A GitHub write attempt through the Files text-read projection did not preserve raw-byte SHA-256. Those text-projected copies were excluded from the clean recovery PR. Original Library raw files remain canonical until a byte-preserving Git transfer passes post-write hash verification.
 - No recovered calculation was rerun. See [PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md](provenance/PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md) and merged PR #16.
+
+## 2026-12-05 — Phase VI original-byte restoration and independent regression replay
+
+- Restored the original Phase-VI source, test, environment, run manifest, primary CTP outputs, K=1..3 scan outputs, original checksum list, and original test log from the Library snapshot.
+- All 18 restored Git blobs (17 unique computational files plus the checksum list) match the local original git hash-object SHA-1 values exactly.
+- The original SHA-256 list contains 20 lines and 19 unique paths; 18 lines (17 unique paths) match. The two unavailable supplementary outputs are all16-n8-hhalf.json and quick-n6.json. The duplicate summary.json entry is preserved; SHA256SUMS.recovered.txt records the 17 recovered unique paths.
+- Reconstructed the exact Phase-IV/V/VI regression tree and independently reran python3 -m unittest discover -s tests -v: 20/20 passed.
+- The replay used ChatGPT Linux, AMD EPYC 9V74 (5 visible vCPUs), Python 3.13.5, NumPy 2.3.5, and SciPy 1.17.0. It was a regression-test replay only; no scientific numerical integration or Hamiltonian evolution was rerun.
+- The earlier Git-content mismatch audit is superseded for the recovered Phase-VI files: the original Library bytes have been restored and the Git blob identities now match the local original files. The two missing supplementary outputs remain explicitly pending.
