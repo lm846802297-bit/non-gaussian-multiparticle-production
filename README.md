@@ -1,10 +1,12 @@
 # Non-Gaussian Multiparticle Production in Nonequilibrium Quantum Field Theory
 
+**Research governance:** This repository adopts the shared standards pinned in [research/standards-lock.yaml](research/standards-lock.yaml). See the [Central Research Standards Index](https://github.com/lm846802297-bit/high-energy-theory-research/blob/14155487afc075d301fa7f6cf452c7bff137e869/docs/governance/CENTRAL_STANDARDS_INDEX.md). The project-specific QFT model, CTP conventions, out-mode observables, numerical methods, and physical validation remain local.
+
 Research archive for the study of dynamically generated connected four-point correlations in a time-dependent interacting quantum field theory and their contribution to outgoing two-particle spectra.
 
 **Repository name:** `non-gaussian-multiparticle-production`  
 **Visibility:** public  
-**Status:** research bootstrap / theory development; no numerical result is claimed.
+**Status:** active finite-volume research. Phase I–V and Phase VI core theory/numerical records are in main; the Phase IV–VI raw archive has been merged and byte-verified. Phase VI exact source/test/manifest and primary outputs are restored in its integration branch, with two supplementary outputs still unavailable. Phase VI-A has now been integrated with exact-byte provenance and a 6/6 independent regression replay. Phase VII integration remains in Draft.
 
 ## Research question
 
@@ -44,7 +46,8 @@ where `N2_G` is the Wick reconstruction from all two-point contractions and `kap
 5. [Perturbative benchmark plan](theory/03-perturbative-benchmark.md)
 6. [Research status](STATUS.md)
 7. [Provenance and archival policy](provenance/README.md)
-8. [Bibliography](references/references.bib)
+8. [Phase IV / Phase VI / Phase VI-A / Phase VII provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
+9. [Bibliography](references/references.bib)
 
 ## Research workflow
 
@@ -67,4 +70,4 @@ No result is considered complete merely because code runs. Every numerical resul
 
 ## Scientific status boundary
 
-This bootstrap contains a research plan, a preliminary literature map, and derivation notes. It contains no completed numerical calculation, no validated non-Gaussian spectrum, and no claim that the proposed novelty gap is conclusively established. The literature audit must be extended before manuscript submission.
+The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and connected four-point Schwinger-Dyson validation. The Phase IV–VI raw archive is byte-verified in Git. Phase VI core source/test/manifest and primary outputs are restored; two supplementary outputs remain unavailable. Phase VI-A's exact snapshot and 27-path provenance manifest are integrated. Phase VII remains Draft until its source, tests, raw outputs, and run manifests are archived. Momentum-cutoff convergence and continuum/infinite-volume extrapolation remain open.

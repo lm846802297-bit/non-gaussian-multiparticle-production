@@ -188,7 +188,7 @@ For a full CTP source, branch assignments must be retained for each insertion, i
 
 ## 7. Required checks
 
-1. Free-vacuum limit: \(F_{4,c}=0\), \(M_{31}\) and \(M_{33}\) cancel under the normal-ordering prescription, and the residual vanishes.
+1. Free-vacuum limit: \(F_{4,c}=0\) and \(M_{31}=0\), while \(M_{33}=3!F_2(1,2)F_2(1,3)F_2(1,4)\) is generally nonzero by Wick contraction of the normal-ordered cubic insertion with the three external fields. The residual vanishes at \(\lambda=0\) because its interaction prefactor is zero; the source itself need not vanish.
 2. Interaction-generated source: verify \(\mathcal S_{4,c}\) is nonzero when \(\lambda(t_1)\ne0\).
 3. Normal-ordering consistency: independently evaluate \(\Delta_m(0)\) from the regulated mode sum and from the free-vacuum field matrix.
 4. Fock-space convergence: compare at least \(N_{\max}=12,16\), and extend if needed.

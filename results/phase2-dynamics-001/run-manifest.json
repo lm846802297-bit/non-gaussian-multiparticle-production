@@ -18,8 +18,8 @@
       10,
       12
     ],
-    "length": 20.0,
-    "mass": 1.0,
+    "length": 20,
+    "mass": 1,
     "measured_channels": {
       "coincident": [
         1,
@@ -43,11 +43,11 @@
       6,
       7
     ],
-    "pulse_duration_T": 1.0,
+    "pulse_duration_T": 1,
     "pulse_duration_scan_T": [
       0.5,
       0.75,
-      1.0,
+      1,
       1.25,
       1.5
     ]
@@ -81,10 +81,6 @@
   "purpose": "Derive the exact CTP connected four-point hierarchy and compute finite-volume all-orders real-time dynamics, higher-order corrections to N2, and equal-time spatial connected four-field correlators.",
   "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
   "result_hashes_sha256": {
-    "figures/phase2_R2_vs_coupling.png": "aac5a61ffcafb6baddcf8e73e2936ffb75f6df56af8b4e098a29a24aa1c7d97c",
-    "figures/phase2_kappa4_time.png": "ef6f078bd372868ff091a2680082fe096d93c8c52c9890cc1c0c7ef4b5fe97d8",
-    "figures/phase2_n2_over_leading.png": "3beff542f08fad1cf51a4b261da93318599c1d9eee5189ee1d518981aba6c82b",
-    "figures/phase2_spatial_G4c.png": "5392d02f500e0c2307d406819a2ee790a086934c203a032b3a4eba7a3246df97c",
     "provenance/phase2-environment.txt": "be611f5d15d9a489e2a0342433e216829a4c92838f517244a73fcfad0a38b2c2",
     "results/phase2-dynamics-001/kcut7-supplement.json": "82f42249940c3348a43a5e2f57c51b9ae0036d455ae518dbb8aa5619e8c606e2",
     "results/phase2-dynamics-001/result.json": "e6fd476cfe5ae58a32f7d86d1ca9a39f5381784a3c760a917ec3c3cb638ec18a",
@@ -111,7 +107,7 @@
     "method": "DOP853",
     "rtol": 5e-10,
     "step_convergence_scales": [
-      1.0,
+      1,
       0.5,
       0.25
     ]
@@ -144,6 +140,14 @@
     "unequal_time_ctp_four_point": "Selected all-forward-branch time-ordered four-field components computed at Kcut=1, Nmax=16; selected values agree with Nmax=12 below 8e-13 relative.",
     "unit_tests": 9,
     "unit_tests_passed": 9,
-    "weak_coupling": "finite-Hilbert real-time N2 agrees with leading perturbative N2 within 1% at lambda0/m^2=0.01"
-  }
+    "weak_coupling": "finite-Hilbert real-time N2 agrees with leading perturbative N2 within 1% at lambda0/m^2=0.01",
+    "archival_scope": "All native JSON results, run manifest, test output, SVG masters, plotting source, and environment records listed in source_hashes_sha256/result_hashes_sha256 are Git-tracked. PNG presentation previews are separately fingerprinted in presentation_previews_sha256."
+  },
+  "presentation_previews_sha256": {
+    "figures/phase2_R2_vs_coupling.png": "aac5a61ffcafb6baddcf8e73e2936ffb75f6df56af8b4e098a29a24aa1c7d97c",
+    "figures/phase2_kappa4_time.png": "ef6f078bd372868ff091a2680082fe096d93c8c52c9890cc1c0c7ef4b5fe97d8",
+    "figures/phase2_n2_over_leading.png": "3beff542f08fad1cf51a4b261da93318599c1d9eee5189ee1d518981aba6c82b",
+    "figures/phase2_spatial_G4c.png": "5392d02f500e0c2307d406819a2ee790a086934c203a032b3a4eba7a3246df97c"
+  },
+  "presentation_archive_note": "PNG previews are retained in the original local run bundle but are not Git-tracked. The canonical reproducible presentation artifacts in this repository are the committed SVG masters and plotting source; regenerate PNG previews with figures/plot_phase2_results.py."
 }
