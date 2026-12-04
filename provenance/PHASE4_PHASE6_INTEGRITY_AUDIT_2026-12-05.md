@@ -1,7 +1,7 @@
-# Phase IV / Phase VI Provenance Integrity Audit
+# Phase IV / Phase VI / Phase VI-A / Phase VII Provenance Integrity Audit
 
 **Audit date:** 2026-12-05  
-**Scope:** merged Phase-IV source/SD-result archives (PR #5) and the open Phase-VI all-CTP archive (PR #6).  
+**Scope:** merged Phase-IV source/SD-result archives (PR #5), open Phase-VI all-CTP archive (PR #6), Phase-VI-A cutoff extension (PR #7), and Phase-VII cutoff/Fock summary (PR #8).  
 **Disposition:** historical numerical files preserved; source-to-result byte-level provenance is not verified.
 
 ## 1. Method
@@ -53,15 +53,56 @@ The Phase-VI `SHA256SUMS.txt` also repeats the `results/phase6-ctp-sd-001/summar
 
 The archived test-output file records 20/20 tests passed. That is retained as a historical run report; the exact source/test revision that produced it is not established by the current repository snapshot.
 
-## 4. Disposition
+## 4. Phase VI-A — open PR #7
+
+The Phase-VI-A manifest and checksum file also fail byte-level comparison with the current committed files. The Phase-VI-A run uses the Phase-IV reference engine, which already has the mismatch recorded in Section 2.
+
+| File | Recorded SHA-256 | Current Git content SHA-256 |
+|---|---|---|
+| `src/sd_residual.py` (reference engine) | `dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda` | `07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef` |
+| `src/sd_residual_cached.py` | `878a48bfb2ab59b38f493ceab8521738170908bc1e4bd534acf678e5aeed1052` | `819c216c2deb8e5643b04063e0789f08dfc102d98ba05e29f84206e142d6e014` |
+| `src/build_phase6_manifest.py` | `b84461e65d50e01260288f8490fc3b8f8d44f3a99aa9b6a9588d45111dc7fb74` | `f137706d441c8ef9f431133d274e9d88d1f06ee533384025dce0b5cdb5a2e739` |
+| `tests/test_phase6_extended_scan.py` | `499d6e55a202dbeb32a18b48c197a5695033550b73acdf2b8d5adfd517f4a33c` | `183f69e9f6051e8be2c36aa184884fe7b701f08c2b1f18a703b95dd4f3ce5a1e` |
+| `provenance/phase6-extension-environment.txt` | `2deab68bc4ef5128c9f2ea8835efecc3a3acffdeed747e18f5597ff8e82f59f9` | `0b1f3bc9488d64a652139ab8694ff2f7952dfba67080bd52c1536957e24e283c` |
+| `results/phase6-kcut-extension-001/test-output.txt` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | `13d3edca54a1c9014b53fa42a37b54c343440636323ea7f41cd082517bfa61ca` |
+| `results/phase6-kcut-extension-001/run-manifest.json` | `5273c2e27cfc9a5c2ee2df13029ba3b5dc2eafe0b2c62f4f30b2b44dc1ee73d1` | `0144786c6d687d9f2166438a763d804a2eb413f8e29c90f3b12062c55d60f059` |
+| `results/phase6-kcut-extension-001/K3-N6-h0p00625.json` | `cf17d8eabbee8551b3c4f0bb9c3f84d246a7e866393b4828a662ef5ee4239567` | `444aa69f3705771aa57d58d5b5ff69a9168ce5971926954489cb3741aa2f7737` |
+
+The Phase-VI-A `SHA256SUMS.txt` duplicates the run-manifest entry. It records `test-output.txt` as the SHA-256 of an empty file, while the committed file is 1,037 bytes. The archived 6/6 test count and numerical scan therefore remain historical reports until the exact source/test/environment/output snapshot is restored or the scan is repeated.
+
+PR #7 is stacked on PR #6 and inherits the Phase-VI parent provenance hold. Its reported K=1..4 values, K=3 Fock refinement, and K=4 stencil diagnostic remain visible as historical numerical records.
+
+## 5. Phase VII — open PR #8
+
+The current PR #8 branch contains only:
+- `inputs/phase7-cutoff-scan-001.json`;
+- `provenance/phase7-environment.txt`;
+- `provenance/phase7-source-manifest.txt`;
+- `results/phase7-cutoff-scan-001/summary.json`;
+- `theory/12-phase7-cutoff-fock-convergence.md`;
+- `RESEARCH_LOG.md` and `STATUS.md`.
+
+The following items referenced by its summary and provenance notes are absent from the branch:
+- `src/phase7_fast_ops.py`;
+- `src/phase7_forward_batched.py`;
+- `src/phase7_batched_ctp.py`;
+- `tests/test_phase7.py`;
+- raw Phase-VII result JSON files;
+- `results/phase7-cutoff-scan-001/run-manifest.json`;
+- `results/phase7-cutoff-scan-001/SHA256SUMS.txt`.
+
+The local bundle hash recorded in the PR body does not archive those source and native-output files in Git. The reported 13/13 test result and Phase-VII scan summary are therefore not a complete repository-native reproducibility package. PR #8 remains Draft and depends on the Phase-VI parent PR #6.
+
+## 6. Disposition
 
 1. Keep all existing numerical outputs, source files, run manifests, and checksum files unchanged as historical records.
 2. Treat Phase-IV source-to-result linkage as **not verified** pending recovery of the exact run-time source/test/environment snapshots or a source-pinned rerun.
-3. Keep Phase-VI PR #6 **Draft / unmerged**. Its all-CTP and K-cut values remain historical diagnostics until the source, tests, environment, and raw outputs are reconciled.
-4. Do not replace the recorded hashes with hashes of the current files. That would assert that existing outputs were produced by code revisions for which no matching run record exists.
-5. Recovery must use a new immutable run ID if recalculation is required. Record the exact source commit, source and test SHA-256, input/configuration hashes, runtime/hardware, native outputs, test output, convergence checks, and independent physics checks. Generate the run manifest and external checksum file from the same frozen tree.
-6. The current ChatGPT Linux review environment could not resolve github.com for a fresh clone. No new Phase-IV or Phase-VI calculation or test run is claimed in this audit.
+3. Keep Phase-VI PR #6 and Phase-VI-A PR #7 **Draft / unmerged**. Their all-CTP and K-cut values remain historical diagnostics until the source, tests, environment, and raw outputs are reconciled.
+4. Keep Phase-VII PR #8 **Draft / unmerged** until all referenced source files, tests, native outputs, run manifest, and checksum manifest are committed.
+5. Do not replace the recorded hashes with hashes of the current files. That would assert that existing outputs were produced by code revisions for which no matching run record exists.
+6. Recovery must use a new immutable run ID if recalculation is required. Record the exact source commit, source and test SHA-256, input/configuration hashes, runtime/hardware, native outputs, test output, convergence checks, and independent physics checks. Generate the run manifest and external checksum file from the same frozen tree.
+7. The current ChatGPT Linux review environment could not resolve github.com for a fresh clone. No new Phase-IV, Phase-VI, Phase-VI-A, or Phase-VII calculation or test run is claimed in this audit.
 
-## 5. Scope boundary
+## 7. Scope boundary
 
 This audit changes no physics source, raw result, input, or numerical value. It records a concrete archival-integrity issue and defines the recovery gate. The Phase-IV numbers remain visible as historical diagnostics; their byte-aligned provenance is pending.

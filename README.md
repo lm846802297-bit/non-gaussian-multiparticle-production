@@ -6,7 +6,7 @@ Research archive for the study of dynamically generated connected four-point cor
 
 **Repository name:** `non-gaussian-multiparticle-production`  
 **Visibility:** public  
-**Status:** active finite-volume research. Phase I–V theory and numerical records are archived in main; Phase IV source-to-result provenance is under audit. Phase VI all-CTP validation and later cutoff studies remain in Draft PRs.
+**Status:** active finite-volume research. Phase I–V theory and numerical records are archived in main; Phase IV source-to-result provenance is under audit. Phase VI / VI-A validation and Phase VII cutoff studies remain in Draft PRs pending provenance recovery and complete archival.
 
 ## Research question
 
@@ -46,7 +46,7 @@ where `N2_G` is the Wick reconstruction from all two-point contractions and `kap
 5. [Perturbative benchmark plan](theory/03-perturbative-benchmark.md)
 6. [Research status](STATUS.md)
 7. [Provenance and archival policy](provenance/README.md)
-8. [Phase IV / Phase VI provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
+8. [Phase IV / Phase VI / Phase VI-A / Phase VII provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
 9. [Bibliography](references/references.bib)
 
 ## Research workflow
@@ -70,4 +70,4 @@ No result is considered complete merely because code runs. Every numerical resul
 
 ## Scientific status boundary
 
-The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and all-forward connected four-point Schwinger-Dyson validation. Phase IV raw outputs remain archived while their source/test/environment hash linkage is recovered. Phase VI all-CTP and larger-cutoff work remains in Draft PRs. Momentum-cutoff convergence and continuum/infinite-volume extrapolation are still open.
+The main branch contains finite-volume, finite-mode theory and numerical records for the leading-order Keldysh benchmark, CTP hierarchy, and all-forward connected four-point Schwinger-Dyson validation. Phase IV raw outputs remain archived while their source/test/environment hash linkage is recovered. Phase VI / VI-A all-CTP and larger-cutoff work remains in Draft PRs with provenance holds; Phase VII remains Draft until its source, tests, raw outputs, and run manifests are archived. Momentum-cutoff convergence and continuum/infinite-volume extrapolation are still open.
