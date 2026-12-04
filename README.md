@@ -46,7 +46,7 @@ where `N2_G` is the Wick reconstruction from all two-point contractions and `kap
 5. [Perturbative benchmark plan](theory/03-perturbative-benchmark.md)
 6. [Research status](STATUS.md)
 7. [Provenance and archival policy](provenance/README.md)
-8. [Phase IV / Phase VI provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
+8. [Phase IV / Phase VI / Phase VI-A / Phase VII provenance integrity audit](provenance/PHASE4_PHASE6_INTEGRITY_AUDIT_2026-12-05.md)
 9. [Bibliography](references/references.bib)
 
 ## Research workflow
