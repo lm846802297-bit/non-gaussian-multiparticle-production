@@ -111,3 +111,12 @@ No historical numerical value, original hash, run manifest, or checksum file was
 3. Add a Phase-VI dependency-provenance supplement explicitly fingerprinting the recovered `src/sd_residual.py`.
 4. Update PR #6 and #7 descriptions with the recovered evidence. Keep PR #6 Draft until the two supplementary raw outputs are located or formally dispositioned; PR #7 remains dependent on PR #6.
 5. Do not rerun Phase IV, Phase V, Phase VI, or Phase VI-A calculations whose exact computational bundles are recovered.
+
+
+## 10. Git archive integration status
+
+The raw Library files were materialized and verified in the ChatGPT Linux container. A subsequent attempt to write them into GitHub through the Files text-read projection was rejected during post-write integrity verification: the text-read content did not preserve the raw materialized bytes, and the resulting Git blobs matched later/current text projections rather than the recorded run-time SHA-256 values.
+
+Those text-projected Git copies are excluded from the clean recovery branch and must not be merged. The original Library raw-file snapshots remain unchanged and are the canonical recovered bytes. The current recovery PR contains documentation, exact checksum evidence, task metadata, and a README describing this boundary; it does not claim that the raw bundles have been re-uploaded to GitHub.
+
+The remaining Git archive task requires a byte-preserving transfer path. Any candidate transfer must be verified by recomputing SHA-256 from the Git blob after upload and matching the original checksum before it is accepted. No historical source, result, manifest, or checksum in main has been overwritten.
