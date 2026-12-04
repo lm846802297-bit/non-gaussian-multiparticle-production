@@ -1,7 +1,7 @@
 # Research Task Brief — Phase IV–VI Historical Provenance Recovery
 
 **Task ID:** 20261205-phase4-phase6-provenance-recovery  
-**Status:** in-progress  
+**Status:** recovery evidence collected; repository archive integration pending  
 **Prepared on:** 2026-12-05  
 **Prepared by:** ChatGPT  
 **Assigned to:** ChatGPT  
@@ -139,6 +139,17 @@ Reproduction commands: `sha256sum -c SHA256SUMS.txt` from the run-bundle root, p
 | Phase-VI-A test-output and raw-result snapshots | Test-output checksum and several result entries | Yes for full Phase-VI-A bundle integrity | Locate Library originals and verify every manifest entry |
 
 ---
+
+## 11. Recovery results
+
+The original Library snapshots have now been materialized and byte-hashed. See [PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md](PHASE4_PHASE6_RECOVERY_RESULTS_2026-12-05.md) for the complete per-file record.
+
+- Phase-IV high-precision run: 19/20 checksum entries match; source, tests, environment, manifest, configuration, numerical outputs, logs, and plotting artifacts are exact. One historical theory-note snapshot remains missing.
+- Phase-IV multi-configuration run: 12/13 checksum entries match; source, tests, environment, manifest, and all four configurations/refinements are exact. One historical theory-note revision remains unresolved.
+- Phase-VI all-CTP run: 18 checksum entries match; exact source, tests, environment, manifest, imported Phase-IV dependency, test log, primary CTP outputs, and K-cut scan outputs are recovered. Two supplementary raw outputs remain unlocated; the checksum list repeats the summary path.
+- Phase-VI-A K/Fock extension: all 28 final checksum entries match; source, cached engine, builder, tests, environment, run manifest, native outputs, summary, and final test log are recovered. The final checksum file has a duplicate run-manifest entry. The earlier empty-file test-output checksum is a superseded preliminary variant.
+
+No recalculation is required for recovered computational bundles. Historical source and raw outputs are preserved unchanged. The remaining work is to locate the two supplementary Phase-VI outputs and the two exact theory-note revisions, then commit the recovered snapshots to a dedicated immutable archive path.
 
 ## Execution instructions
 
