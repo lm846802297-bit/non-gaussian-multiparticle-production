@@ -14,18 +14,18 @@ Phase IV/V results are archived in main. A 2026-12-05 byte-level audit found sou
 - Phase IV: projected normal-ordered six-field composite source and connected four-point SD residual for one reference configuration.
 - Phase IV extension: repeated the all-forward SD residual at four noncoincident spacetime configurations, checked spatial translation invariance, and refined time stencil and Fock cutoff.
 
-## Phase IV multi-configuration results
+## Phase IV multi-configuration results — historical values, provenance hold
 
 Parameters: m=1, L=20, Kcut=1, lambda0=0.1, T=1, Nmax=8, h=0.003125, a=0.1; DOP853 with rtol=2e-9 and atol=2e-11.
 
-- A reference: relative SD residual 6.12712e-6.
-- B spatially translated by 2.3: 6.13134e-6.
-- C changed time separations: 6.10741e-6.
-- D earlier pulse region: 5.37600e-6.
+- Archived A reference value: relative SD residual 6.12712e-6.
+- Archived B spatial-translation value: 6.13134e-6.
+- Archived C changed-time-separation value: 6.10741e-6.
+- Archived D earlier-pulse value: 5.37600e-6.
 - Translation invariance: relative differences in F4c, M33, and connected source below 2.1e-13.
 - Halving h from 0.003125 to 0.0015625 reduces the reference residual to 1.89285e-6.
 - Increasing Nmax from 8 to 10 changes F4c, M33, and source by less than 3e-9 relative.
-- Five multi-configuration tests pass.
+- The archived test log reports five multi-configuration tests passed; the exact test-source hash does not match the current Git file.
 
 ## Provenance integrity status — 2026-12-05
 
