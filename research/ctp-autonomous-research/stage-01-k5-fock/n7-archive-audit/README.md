@@ -101,6 +101,7 @@ Run from the repository root. The source files must first be SHA-256 hashed and 
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export PYTHONPATH="$PWD/src:$PWD/research/ctp-autonomous-research/stage-01-k5-fock/phase7-reconciled/src"
+mkdir -p results/n7-acceptance
 
 python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/gate_cf4.py \
   --K 5 --N 7 --steps 0.1 0.05 \
@@ -124,7 +125,38 @@ python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/verif
   results/n7-acceptance/vector-bridge-dt0.05.json
 ```
 
-The direct runner's `run(..., events=...)` interface can be reused by a small wrapper for DOP853 evaluations at event-0 times `1±h`. This supplies the shifted raw F4c values needed to independently reconstruct the second derivative for each branch and each archived `h`; the existing archived residual alone is not used as a substitute.
+The direct runner's `run(..., events=...)` interface is used for the shifted DOP853 samples. For each archived `h`, run the six event configurations with event 0 at `1±h`, keeping the other three events fixed. Extract the 16 branchwise `F4c) values from each output. The direct runner evaluates the seven raw moments as well, so the shifted data retain the same independent insertion-path provenance. The central `F4c) values come from the existing archived N7 DOP853 record. Together these values independently reconstruct the second derivative for each branch; the archived residual alone is not used as a substitute.
+
+Example wrapper (save as `results/n7-acceptance/run_shifted_dop853.py` after the pinned direct runner is available):
+
+```python
+import json
+from pathlib import Path
+from direct_moments import run, EVENTS
+
+outdir = Path("results/n7-acceptance/shifted-dop853")
+outdir.mkdir(parents=True, exist_ok=True)
+for h in (0.00625, 0.003125, 0.0015625):
+    for sign in (-1, 1):
+        events = ((1.0 + sign*h, 0.0), *EVENTS[1:])
+        result = run(K=5, N=7, events=events,
+                     rtol=2e-10, atol=2e-12, max_step=0.1)
+        record = {
+            "K": result["K"], "Nmax": result["Nmax"],
+            "events": result["events"], "h": h, "sign": sign,
+            "F4c_by_branch": {
+                label: component["F4c"]
+                for label, component in result["components"].items()
+            },
+            "runner_sha256": result["runner_sha256"],
+            "operator_sha256": result["operator_sha256"],
+            "runtime": result["runtime"],
+        }
+        path = outdir / f"f4c-shift-h{h:g}-{sign:+d}.json"
+        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\\n")
+```
+
+The wrapper is a planned driver; it has not been run in this environment.
 
 The commands above are the planned execution recipe, not a record of completed N7 acceptance. No N7 calculation was run while preparing this criteria note.
 
