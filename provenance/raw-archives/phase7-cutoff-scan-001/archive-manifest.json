@@ -1,0 +1,70 @@
+{
+  "schema": "phase7-raw-archive-transfer/v1",
+  "archive": {
+    "filename": "phase7-cutoff-scan-001.tar.xz",
+    "bytes": 31672,
+    "sha256": "e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87",
+    "tar_entries": 32,
+    "regular_files": 31,
+    "xz_integrity": "PASS"
+  },
+  "verification": {
+    "source_manifest_entries": 9,
+    "source_manifest_pass": 9,
+    "native_output_checksum_entries": 20,
+    "native_output_checksum_pass": 20,
+    "test_file_sha256": "3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c",
+    "test_file_bytes": 6593,
+    "original_test_log": "13/13 passed",
+    "calculations_rerun": false
+  },
+  "transfer": {
+    "method": "five contiguous byte ranges uploaded as Git blobs; all five blobs fetched back from GitHub; Git blob SHA-1, byte length and raw SHA-256 verified; ranges concatenated in order and complete archive SHA-256 verified",
+    "chunks": [
+      {
+        "path": "chunk-00.bin",
+        "offset": 0,
+        "bytes": 7000,
+        "sha256": "19e1419e98b86ac97bee995176ea43a4ad9b9ba74d8ec92186cb1440850245a5",
+        "git_blob_sha1": "ed900573bf7a0e50ee34e853a73805206741ae74",
+        "github_round_trip": "PASS"
+      },
+      {
+        "path": "chunk-01.bin",
+        "offset": 7000,
+        "bytes": 7000,
+        "sha256": "9e787385c60643f3c4a19572f90a327f20196a9f75fe9a8ce9f30f41026c5b15",
+        "git_blob_sha1": "d7660ffaede1add2b3a3c589696f204237e8ea59",
+        "github_round_trip": "PASS"
+      },
+      {
+        "path": "chunk-02.bin",
+        "offset": 14000,
+        "bytes": 7000,
+        "sha256": "4ba8ca72b9a655b3a27a386ea90b5a5cf4d0cad7061eeb7d281bef72024d7218",
+        "git_blob_sha1": "e06be90cb9ed3f070ed34de61ec85ed1ab7ab4ab",
+        "github_round_trip": "PASS"
+      },
+      {
+        "path": "chunk-03.bin",
+        "offset": 21000,
+        "bytes": 7000,
+        "sha256": "2091f5e3eeff5433ae4aec0c23ddb4c2c2a99cb2da8b35ed067316e22ab855b9",
+        "git_blob_sha1": "6aa7ea90588a89bfbc3a3eafc8f143f7f457db89",
+        "github_round_trip": "PASS"
+      },
+      {
+        "path": "chunk-04.bin",
+        "offset": 28000,
+        "bytes": 3672,
+        "sha256": "6f3976ecf9bd4aa2ec25dcddb5d146790790a3d10a454e3d30a194c54dd718e5",
+        "git_blob_sha1": "776231fca0f6856c02244cc76f40e88d8501c7c1",
+        "github_round_trip": "PASS"
+      }
+    ],
+    "all_chunks_pass": true,
+    "reassembled_bytes": 31672,
+    "reassembled_archive_sha256": "e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87",
+    "archive_sha256_pass": true
+  }
+}

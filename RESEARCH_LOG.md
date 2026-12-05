@@ -56,3 +56,34 @@
 - Added a recovered checksum list with 27 unique paths and explicit path mappings for the three historical snapshot files. All original SHA-256 values match.
 - Replayed python3 tests/test_phase6_extended_scan.py -v from the exact recovered Phase-VI-A source/data: 6/6 passed. This was a regression-test replay only; no scientific numerical integration or Hamiltonian evolution was rerun.
 - The matched K=1..4 scan remains nonmonotonic. K=3 Fock/time refinement is validated at the recorded settings; K=4 Nmax=5 SD residual is not time-stencil converged and K=4 Nmax=6 remains pending.
+
+## 2026-12-05 — Phase VII existing-source reconciliation
+
+- Found an existing validation/ctp-autonomous-research branch containing phase7-reconciled source files, N6 acceptance data, and N7 archive-audit data.
+- The branch reconciliation record states that all three optimized Phase-VII source modules match the original archive and the source hashes in PR #8.
+- The reconciliation record identifies a test-file SHA mismatch between the recovered archive and PR #8's source manifest. The two versions remain separately tracked until exact test bytes are restored.
+- No Phase-VII calculation was rerun. PR #8 remains Draft pending the exact test-file and complete native-output archive reconciliation.
+
+## 2026-12-05 — Phase VII source byte verification and dependency reconciliation
+
+- Fetched the three optimized source modules from the PR #8 branch as Base64 and independently computed SHA-256 from the decoded file bytes. All three match the original Phase-VII source manifest and the corresponding Git Blob SHA-1 values:
+  - `src/phase7_fast_ops.py`: 4,397 bytes; SHA-256 `0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8`; Git Blob SHA-1 `7e96aa96e33d4a0c60061d56fa19ac6b2a68e04b`.
+  - `src/phase7_forward_batched.py`: 6,957 bytes; SHA-256 `c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d`; Git Blob SHA-1 `8a3ca103e9e112a0bac309ba0f89f26f3b9bb55e`.
+  - `src/phase7_batched_ctp.py`: 9,208 bytes; SHA-256 `556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91`; Git Blob SHA-1 `b8946995f38351ca21cc297af1af8a65eb120894`.
+- The same three Git Blob SHA-1 values are present on `validation/ctp-autonomous-research`; the source files are byte-identical across the two branches. Source recovery is complete and requires no rewrite.
+- PR #6 is merged to main at `ea90774d5866150c22545a96f2e2c90f9d90863e`; PR #7 is merged to main at `66aa27f31e824348198a7abe58c340c15a23f0a7`. PR #8 correctly targets current main and remains Draft.
+- The Library contains `/探索新研究方向/phase7-cutoff-scan-001.tar.xz` (31,672 bytes). Raw-byte materialization was attempted and explicitly denied because this Project file has no authorized raw-byte materialization path. No matching duplicate was found in the connected Google Drive. The recorded archive SHA-256 remains `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`; it was not recomputed from raw bytes in this session.
+- The exact archived `tests/test_phase7.py` is absent from both the PR #8 branch and the autonomous-research branch; Git history for that path also contains no commit. The PR source manifest records `06243d6d1df12efc970aa07391104621aa0c8c1b09e3cd45f7acb7b00035af20`, while the existing archive reconciliation record identifies the archived test as `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. These remain distinct until the exact archived test bytes are restored.
+- Reused, without rerunning, the existing downstream evidence: the N6 CF4 verification record reports PASS; at CF4 dt=0.05 its maximum relative differences against independent DOP853 are 3.42e-8 for F4c and 3.40e-10 for the connected source, with a maximum relative difference 2.18e-7 across the seven signed primitive moments. The N7 audit remains archival and explicitly lacks independent 16-branch seven-moment data and a full N7 CF4 all-branch three-stencil/single-vector bridge.
+- No Phase-VII scientific propagation or numerical integration was rerun. PR #8 remains Draft pending exact test-file identity and complete original native-output/run-manifest/checksum reconciliation.
+
+
+## 2026-12-05 — Phase VII original archive committed and round-trip verified
+
+- Added the original 31,672-byte `phase7-cutoff-scan-001.tar.xz` to PR #8's Git tree as five contiguous byte-preserving Git blobs, with a machine-readable archive manifest and reassembly instructions.
+- Fetched all five blobs back from GitHub. Each chunk's byte length, raw SHA-256 and Git Blob SHA-1 matched the local original.
+- Reassembled the fetched chunks: 31,672 bytes; SHA-256 `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`, exact match to the uploaded original archive.
+- The archive contains 31 regular files and 32 TAR entries. Its source manifest passes 9/9 hashes and its native-output checksum list passes 20/20 hashes.
+- The exact archived `tests/test_phase7.py` is 6,593 bytes and hashes to `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. This is the authoritative archived test identity; the different `06243d6d...` value belongs to the earlier PR-side provenance manifest.
+- No Phase-VII numerical propagation, Hamiltonian evolution, or scientific integration was rerun.
+- PR #8 now contains the complete original archive and the three independently verified source modules in its Git tree. The archive-recovery task is complete; remaining work is PR review/merge and separate downstream scientific tasks.

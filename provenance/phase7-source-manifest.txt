@@ -1,0 +1,47 @@
+# Phase VII source identity and archive provenance — current record
+
+Base commit: `bbad28cd616b39afeac941200e777e06e76879d8`
+PR #8 base: `main`
+Research branch: `validation/phase7-cutoff-fock-convergence`
+
+## Optimized Phase VII source identities
+
+These three files are present in this PR and were independently fetched, decoded, and SHA-256 checked. Their Git Blob SHA-1 values also match the corresponding files on `validation/ctp-autonomous-research`.
+
+| File | Bytes | SHA-256 | Git Blob SHA-1 |
+|---|---:|---|---|
+| `src/phase7_fast_ops.py` | 4,397 | `0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8` | `7e96aa96e33d4a0c60061d56fa19ac6b2a68e04b` |
+| `src/phase7_forward_batched.py` | 6,957 | `c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d` | `8a3ca103e9e112a0bac309ba0f89f26f3b9bb55e` |
+| `src/phase7_batched_ctp.py` | 9,208 | `556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91` | `b8946995f38351ca21cc297af1af8a65eb120894` |
+
+The Phase-VI dependency source identities are recorded in the original source manifest inside the archive:
+- `src/sd_residual.py`: SHA-256 `07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef`, Git Blob SHA-1 `29139f6f8a35d3d874c401d240318ed2c8cadc40`.
+- `src/ctp_sd_all_branches.py`: SHA-256 `16d69c8729cd3a0d204359839796028adaba60873b19aaeac5e009b70aee10e3`, Git Blob SHA-1 `4a829bec5cf295032808ab28f13684d86bea5bea`.
+
+## Canonical original run archive
+
+The canonical original run snapshot is preserved in Git under `provenance/raw-archives/phase7-cutoff-scan-001/`.
+
+- Archive: `phase7-cutoff-scan-001.tar.xz`
+- Size: 31,672 bytes
+- SHA-256: `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`
+- Inventory: 31 regular files, 32 TAR entries
+- Internal source manifest: 9/9 SHA-256 matches
+- Native output manifest: 20/20 SHA-256 matches
+- Exact archived test: `tests/test_phase7.py`, 6,593 bytes, SHA-256 `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`
+- Original archived test output: 13/13 passed
+
+The archive was transferred as five Git blobs. All five blobs were fetched back from GitHub and independently matched by byte length, raw SHA-256, and Git Blob SHA-1. Concatenation reproduced the original 31,672-byte archive and its exact SHA-256.
+
+The older PR-side source-manifest entry `06243d6d1df12efc970aa07391104621aa0c8c1b09e3cd45f7acb7b00035af20` is a separate stale identity. The archive's own source manifest is authoritative for the original run and records `3dffa0f...`.
+
+## Scientific and computational disposition
+
+- The common-Nmax=5 all-forward momentum scan through K=5 is nonmonotonic.
+- K=3 all-16 CTP validation extends through Nmax=7.
+- K=6,Nmax=4 is exploratory.
+- K=5,Nmax=6 and K=4,Nmax=6 all-16 CTP remain pending.
+- No continuum or infinite-volume limit is claimed.
+- No Phase-VII propagation, Hamiltonian evolution, or scientific integration was rerun during this provenance transfer.
+
+The downstream N6 CF4/Chebyshev acceptance and N7 archive audit on `validation/ctp-autonomous-research` remain separate work products. The N7 audit is not full N6-equivalent acceptance.
