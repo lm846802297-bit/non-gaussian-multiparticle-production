@@ -127,8 +127,17 @@
     "cpu_model": "AMD EPYC 9V74 80-Core Processor",
     "logical_cpus": 5,
     "memory_total_bytes": 6236819456,
-    "OPENBLAS_NUM_THREADS": null,
-    "OMP_NUM_THREADS": null
+    "cf4_runner_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "independent_dop853_runner_environment": {
+      "status": "not recorded in native runner output",
+      "later_environment_snapshot": {
+        "OPENBLAS_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null
+      }
+    }
   },
   "github_archive": {
     "raw_json_outputs": [
