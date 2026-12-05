@@ -69,14 +69,14 @@ This is a strong all-forward cross-check. It does not provide the full 16-branch
 
 ### Exact next scientific task
 
-Reuse the N6-accepted runner and tests; parameterize them to K=5,Nmax=7. The acceptance target is:
+Reuse the N6-validated numerical procedures and acceptance thresholds, parameterized to K=5,Nmax=7. Keep the exact identity and status of each runner explicit:
 
 1. CF4/Chebyshev propagation for all 16 CTP branches at max steps 0.10 and 0.05, retaining the three time stencils already used in the DOP853 archive.
 2. Independent DOP853 evaluation of all seven signed primitive moments for all 16 branches (M33, M31_01, M31_02, M31_03, F2_23, F2_13, and F2_12), compared before forming cancellation-sensitive connected quantities.
 3. N7 single-vector versus block-prefix bridge, with the same state and moment checks as the N6 acceptance.
 4. DOP853 shifted F4c samples at t1±h so the second derivative can be reconstructed independently from raw correlators, rather than relying only on the archived residual.
 
-The N6-accepted code already contains the relevant CF4 runner, direct-moment runner, and single-vector bridge. Reuse those implementations; do not regenerate the N7 DOP853 sweep or repeat the N6 acceptance.
+The N6 acceptance branch contains three reusable components. Their roles and provenance are distinct: `gate_cf4.py` is explicitly a reconstructed Phase-VII-compatible CF4/Chebyshev adapter (not the original recovered runner); it evaluates all 16 CTP labels and supports `--K`, `--N`, and `--steps`. `direct_moments.py` independently propagates chronological insertion paths with DOP853 and evaluates the seven signed primitive moments for all 16 labels. `verify_vector_mode.py` replays the single-vector prefix path against the saved CF4 checkpoint and checks state and moment differences below 1e-12. Reuse these exact pinned files and the N6-validated procedures; do not regenerate the N7 DOP853 sweep or repeat N6 acceptance.
 
 No new propagation or numerical integration was run during this re-audit.
 
@@ -185,3 +185,22 @@ Files still missing locally for the N7 acceptance run:
 A similarly named local `src__sd_residual.py` is present, but its SHA-256 is `dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda`, which is not the pinned Phase-VII source identity. It is not substituted. The local Phase-VI `src__ctp_sd_all_branches.py` also has a different SHA-256 from the Phase-VII pinned CTP module.
 
 No N7 propagation was started. This avoids producing a numerically plausible output tied to the wrong operator source. The exact CF4/direct/bridge runners and the original N7 baseline JSON are still retrievable from the validation branch; only their byte-preserving transfer into the Linux working tree is outstanding.
+
+
+### GitHub retrieval audit — 2026-12-05
+
+All five requested files have now been fetched directly from the connected GitHub repository. Their returned Git Blob SHA-1 values exactly match the pinned identities:
+
+| File | Expected Git Blob SHA-1 | Retrieved Git Blob SHA-1 |
+|---|---|---|
+| `src/sd_residual.py` | `29139f6f8a35d3d874c401d240318ed2c8cadc40` | exact match |
+| `gate_cf4.py` | `f24274db6dd012cb2850ff963ef0aee983556948` | exact match |
+| `direct_moments.py` | `43d5ec3a6c9f069fc7e33884e0743c2cbcd96b07` | exact match |
+| `verify_vector_mode.py` | `77574e300c84261d26d1e0120920e62a8a8dedf8` | exact match |
+| `k5-n7.json` | `67db2603f65fdc0fdb3cc3be922a0a6e06cf5c35` | exact match |
+
+The GitHub connector returned all five original file payloads and verified the exact repository blob identities. The ChatGPT Linux container remains unable to access GitHub directly, and the available connector-to-container materialization path did not accept the Page staging reference. Thus these files are verified as retrieved from GitHub but are not yet present in the Linux working tree. The exact local source SHA-256 checks and the N7 run remain pending until byte transfer into the container is available.
+
+The exact N7 DOP853 baseline has been inspected remotely: K=5, Nmax=7, basis dimension 31,824, V nonzeros 1,265,396; three stencils (0.00625, 0.003125, 0.0015625), 16 branches per stencil. The maximum relative SD residuals are 4.1559e-5, 1.0674e-5, and 3.2980e-6, respectively. This baseline is already archived and will be reused.
+
+No N7 propagation or numerical integration was run during this retrieval audit.
