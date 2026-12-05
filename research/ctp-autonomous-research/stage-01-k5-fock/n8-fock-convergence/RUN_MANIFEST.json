@@ -1,0 +1,270 @@
+{
+  "acceptance": {
+    "cf4_step_refinement_relative_error_limit": 0.0001,
+    "cf4_vs_direct_relative_error_limit": 0.001,
+    "ctp_identity_absolute_error_limit": 1e-12,
+    "fock_convergence_criteria": {
+      "N6_to_N7_all16_le_1e-3": true,
+      "N7_to_N8_all16_le_1e-3": true,
+      "classification": "stable_at_1e-3",
+      "stable_at_1e-3": true
+    },
+    "numerical_engine_criteria": {
+      "SD_relative_residual_le_1e-3": true,
+      "cf4_ctp_identities_le_1e-12": true,
+      "cf4_step_refinement_le_1e-4": true,
+      "cf4_vs_direct_le_1e-3": true,
+      "direct_ctp_identities_le_1e-12": true,
+      "single_vector_bridge_le_1e-12": true
+    },
+    "sd_relative_residual_limit": 0.001,
+    "single_vector_state_and_moment_error_limit": 1e-12
+  },
+  "checkpoint_compression": {
+    "bitwise_array_verification": "PASS",
+    "deflated_files": [
+      {
+        "path": "results/k5-n8-cf4-dt0.1-states-deflated.npz",
+        "sha256": "2c4a0b8a11162da654e8f1cc48ba59350662316e70d77f38766b1c1fbe03fa79",
+        "size_bytes": 32986962
+      },
+      {
+        "path": "results/k5-n8-cf4-dt0.05-states-deflated.npz",
+        "sha256": "a59a796b0586012bbe0a1da7865e4f00d1a083ed1eea4be6451a847a42fd4aad",
+        "size_bytes": 32987326
+      }
+    ],
+    "method": "ZIP DEFLATE recompression of the NPZ members, with every contained NumPy array compared bitwise against the original checkpoint",
+    "original_files": [
+      {
+        "path": "results/k5-n8-cf4-dt0.1-states.npz",
+        "sha256": "5c377297f88cd9d27d9d5bce6cc50a5849da844a4094b1249ae2d84a80e8e033",
+        "size_bytes": 106423240
+      },
+      {
+        "path": "results/k5-n8-cf4-dt0.05-states.npz",
+        "sha256": "3df89a3e1cbaa1dbc5cf5be8a5010a6975ece3c4f2ae3c698ed46fb706e6dc2a",
+        "size_bytes": 106423240
+      }
+    ]
+  },
+  "commands": [
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=phase7-original/src python3 phase7-original/n6-acceptance/cf4/gate_cf4.py --K 5 --N 8 --steps 0.1 0.05 --output results/cf4-k5-n8.json --checkpoints",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=phase7-original/src python3 phase7-original/n6-acceptance/direct/direct_moments.py results/direct-k5-n8.json --K 5 --N 8 --rtol 2e-10 --atol 2e-12 --max-step 0.1",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=phase7-original/src python3 phase7-original/n6-acceptance/cf4/verify_vector_mode.py results/cf4-k5-n8.json results/k5-n8-cf4-dt0.05-states.npz results/vector-bridge-dt0.05.json",
+    "python3 analyze_n8_acceptance.py"
+  ],
+  "execution": {
+    "cf4_operator_build_wall_seconds": 185.84199345300112,
+    "cf4_steps": [
+      {
+        "checkpoint": {
+          "filename": "k5-n8-cf4-dt0.1-states.npz",
+          "sha256": "5c377297f88cd9d27d9d5bce6cc50a5849da844a4094b1249ae2d84a80e8e033",
+          "size_bytes": 106423240
+        },
+        "max_analytic_relative_residual": 2.4724445217093555e-08,
+        "max_step": 0.1,
+        "wall_seconds": 27.640948591999404
+      },
+      {
+        "checkpoint": {
+          "filename": "k5-n8-cf4-dt0.05-states.npz",
+          "sha256": "3df89a3e1cbaa1dbc5cf5be8a5010a6975ece3c4f2ae3c698ed46fb706e6dc2a",
+          "size_bytes": 106423240
+        },
+        "max_analytic_relative_residual": 2.4721505800812095e-08,
+        "max_step": 0.05,
+        "wall_seconds": 46.15463653599909
+      }
+    ],
+    "cf4_total_wall_seconds": 259.6492338020016,
+    "direct_dop853_build_wall_seconds": 303.59,
+    "direct_dop853_counts": {
+      "RHS": 9437,
+      "complete_unique_paths": 34,
+      "exact_reuse_of_complete_paths": 318,
+      "segments": 61
+    },
+    "direct_dop853_wall_seconds": 355.07789382900046,
+    "vector_bridge": {
+      "max_moment_abs_error": 3.305856843456076e-15,
+      "max_state_l2_error": 0.0,
+      "propagation_calls": {
+        "vector": 15
+      }
+    },
+    "vector_bridge_wall_seconds": 228.36636618199918
+  },
+  "fock_convergence_summary": {
+    "N6_to_N7_all16_max_relative": {
+      "F2_kl_12": 2.6001416059296596e-10,
+      "F2_kl_13": 3.2242924066892697e-10,
+      "F2_kl_23": 1.5879976425646e-11,
+      "F4c": 3.0296972692056064e-05,
+      "M31_j1": 6.548243438180633e-06,
+      "M31_j2": 3.163977241877385e-05,
+      "M31_j3": 2.2517902138824708e-05,
+      "M33": 3.68264336506483e-06,
+      "connected_composite_source": 3.7266701148862883e-06
+    },
+    "N7_to_N8_all16_max_relative": {
+      "F2_kl_12": 7.723076041301692e-11,
+      "F2_kl_13": 9.967826362576879e-11,
+      "F2_kl_23": 6.0700989353200785e-12,
+      "F4c": 1.9650193955048193e-06,
+      "M31_j1": 1.0456301601418993e-05,
+      "M31_j2": 4.975614715600893e-06,
+      "M31_j3": 1.5153317247363298e-06,
+      "M33": 1.578701141757125e-07,
+      "connected_composite_source": 1.517560086279003e-07
+    },
+    "classification": "stable_at_1e-3",
+    "next_stage": "momentum-cutoff K convergence from the validated K=5 high-particle-number benchmark"
+  },
+  "inputs": {
+    "K5-N5-forward-fockmatch.json": {
+      "path": "inputs/K5-N5-forward-fockmatch.json",
+      "sha256": "d24c5f1b6c21bc7e94816dd0bd94c1278528605b3dd315b9f55b6b0352bd8f08"
+    },
+    "N6-REPORT.md": {
+      "path": "inputs/N6-REPORT.md",
+      "sha256": "0e9c595fa93509d26a10e07d2e81efab79981a13b35ccf4075441720d43e29d0"
+    },
+    "N6-RUN_MANIFEST.json": {
+      "path": "inputs/N6-RUN_MANIFEST.json",
+      "sha256": "20032305660dd25692cf72b385cb1ab1a28ec8a3d4a6f2022441fda1954f976f"
+    },
+    "cf4-k5-n6.json": {
+      "path": "inputs/cf4-k5-n6.json",
+      "sha256": "756a945d756c75b68ace5260c7ec9df5a409839f4a0f32704aeceaed11b7b27f"
+    },
+    "cf4-k5-n7.json": {
+      "path": "inputs/cf4-k5-n7.json",
+      "sha256": "5609b3f2e80103e3095046f045e4e7c2628603e7f704f05005e8dc11071efbe7"
+    },
+    "direct-k5-n6.json": {
+      "path": "inputs/direct-k5-n6.json",
+      "sha256": "1212ec8255ec95ef2e794b0e4405bc4f0d48b4ab190b540767d7d7d4971b0958"
+    },
+    "direct-k5-n7.json": {
+      "path": "inputs/direct-k5-n7.json",
+      "sha256": "3bd593dbc745b3472b71bebd1acf9503457db4274f95476634a31c76b9afac11"
+    },
+    "n6-acceptance-analysis.json": {
+      "path": "inputs/n6-acceptance-analysis.json",
+      "sha256": "4b04c5a24327e35f20aa40d932ce01db25be558028368697090bda6067c9fc08"
+    }
+  },
+  "native_outputs": [
+    "results/cf4-k5-n8.json",
+    "results/direct-k5-n8.json",
+    "results/vector-bridge-dt0.05.json",
+    "results/n8-acceptance-analysis.json",
+    "results/k5-n8-cf4-dt0.1-states.npz",
+    "results/k5-n8-cf4-dt0.05-states.npz"
+  ],
+  "parameters": {
+    "K": 5,
+    "L": 20.0,
+    "Nmax": 8,
+    "T": 1.0,
+    "basis_dimension": 75582,
+    "cf4_max_steps": [
+      0.1,
+      0.05
+    ],
+    "dop853": {
+      "atol": 2e-12,
+      "max_step": 0.1,
+      "rtol": 2e-10
+    },
+    "events": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.5,
+        1.0
+      ],
+      [
+        -0.5,
+        2.0
+      ],
+      [
+        -1.0,
+        3.0
+      ]
+    ],
+    "lambda0": 0.1,
+    "m": 1.0,
+    "t_initial": -12.0,
+    "time_stencils": [
+      0.00625,
+      0.003125,
+      0.0015625
+    ]
+  },
+  "planned_pr_base": "validation/k5-n6-n8-fock-convergence-20261205",
+  "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
+  "reuse": {
+    "N6_CF4_result_reused": "inputs/cf4-k5-n6.json",
+    "N6_direct_result_reused": "inputs/direct-k5-n6.json",
+    "N6_report_reused": "inputs/N6-REPORT.md",
+    "N7_CF4_result_reused": "inputs/cf4-k5-n7.json",
+    "N7_direct_result_reused": "inputs/direct-k5-n7.json",
+    "original_phase7_archive_sha256": "e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87",
+    "original_phase7_test_replay": "provenance/test-replay-20261205.txt",
+    "original_phase7_test_replay_result": "13/13 PASS; reused without rerun because source/test tree unchanged"
+  },
+  "run_id": "phase7-k5-n8-fock-convergence-20261205",
+  "runtime": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "gpu": "not_available",
+    "logical_cpus": 5,
+    "machine": "x86_64",
+    "memory_total_bytes": 6236819456,
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  },
+  "sources": {
+    "source/direct_moments.py": {
+      "git_blob_sha1": "43d5ec3a6c9f069fc7e33884e0743c2cbcd96b07",
+      "sha256": "592de12d716f13668792e98ed90c410fb20de42955be61fdd2d74d165bf18e3b"
+    },
+    "source/gate_cf4.py": {
+      "git_blob_sha1": "f24274db6dd012cb2850ff963ef0aee983556948",
+      "note": "Reconstructed Phase-VII-compatible CF4/Chebyshev adapter; not original recovered Phase VII code.",
+      "sha256": "08990dab9f1deb71ab99e28be6f647b0a594947522636c1ca9fe5bdb947cc653"
+    },
+    "source/phase7_fast_ops.py": {
+      "git_blob_sha1": "7e96aa96e33d4a0c60061d56fa19ac6b2a68e04b",
+      "sha256": "0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8"
+    },
+    "source/sd_residual.py": {
+      "git_blob_sha1": "29139f6f8a35d3d874c401d240318ed2c8cadc40",
+      "sha256": "07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef"
+    },
+    "source/test_phase7.py": {
+      "sha256": "3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c"
+    },
+    "source/verify_vector_mode.py": {
+      "git_blob_sha1": "77574e300c84261d26d1e0120920e62a8a8dedf8",
+      "sha256": "89df966c90cc40275596f60306307acf517a707d408d9329d2b074a038b49c80"
+    }
+  },
+  "status": "completed-local-numerical-acceptance-pr-pending",
+  "upstream_n7_pr": {
+    "base_branch": "main",
+    "head_branch": "validation/k5-n7-acceptance-main-20261205",
+    "number": 22,
+    "state": "open",
+    "url": "https://github.com/lm846802297-bit/non-gaussian-multiparticle-production/pull/22"
+  }
+}
