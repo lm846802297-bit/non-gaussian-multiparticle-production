@@ -79,3 +79,51 @@ Reuse the N6-accepted runner and tests; parameterize them to K=5,Nmax=7. The acc
 The N6-accepted code already contains the relevant CF4 runner, direct-moment runner, and single-vector bridge. Reuse those implementations; do not regenerate the N7 DOP853 sweep or repeat the N6 acceptance.
 
 No new propagation or numerical integration was run during this re-audit.
+
+
+### N6 acceptance criteria reused verbatim at N7
+
+The N6 acceptance audit was read directly from `n6-acceptance/audit/gate_validation.json` and `n6-acceptance/direct/direct-validation.json`. The N7 gate will reuse these criteria without tightening them:
+
+1. **Fixed-cutoff cross-method checks:** relative error strictly below `1e-3` for F4c and the connected composite source in CF4-fine vs DOP853, CF4-fine vs independent direct, independent direct vs DOP853, and the final CF4 refinement.
+2. **Independent signed moments:** 16 CTP labels and seven raw moments per label. Preserve separate `F2_12,F2_13,F2_23,M31_1,M31_2,M31_3,M31_4` before forming cancellation-sensitive connected quantities.
+3. **Branch identities:** verify conjugation and latest-time relations for all seven primitive moments and the derived `F4c`, `M33`, and connected source.
+4. **Algebraic reconstruction:** require exact reconstruction of `F4`, raw products, and the connected source from the archived direct-run decomposition.
+5. **Single-vector bridge:** retain the N6 vector-vs-block state and moment assertions, each with absolute error below `1e-12`.
+
+The N6 audit explicitly does not impose a physical pass threshold on the analytic or finite-stencil SD residual, observed finite-difference order, or Fock-cutoff displacement. Those quantities remain reported diagnostics and are not converted into new N7 pass/fail gates.
+
+### Execution commands once the exact pinned inputs are materialized locally
+
+Run from the repository root. The source files must first be SHA-256 hashed and checked against the GitHub blobs recorded in the source manifest.
+
+```sh
+export OPENBLAS_NUM_THREADS=1
+export OMP_NUM_THREADS=1
+export PYTHONPATH="$PWD/src:$PWD/research/ctp-autonomous-research/stage-01-k5-fock/phase7-reconciled/src"
+
+python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/gate_cf4.py \
+  --K 5 --N 7 --steps 0.1 0.05 \
+  --baseline research/ctp-autonomous-research/stage-01-k5-fock/results/k5-n7.json \
+  --checkpoints \
+  --output results/n7-acceptance/cf4-k5-n7.json
+
+python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/direct/direct_moments.py \
+  results/n7-acceptance/direct-k5-n7.json \
+  --K 5 --N 7 --rtol 2e-10 --atol 2e-12 --max-step 0.1 \
+  --archived research/ctp-autonomous-research/stage-01-k5-fock/results/k5-n7.json
+
+python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/verify_vector_mode.py \
+  results/n7-acceptance/cf4-k5-n7.json \
+  results/n7-acceptance/k5-n7-cf4-dt0.1-states.npz \
+  results/n7-acceptance/vector-bridge-dt0.1.json
+
+python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/verify_vector_mode.py \
+  results/n7-acceptance/cf4-k5-n7.json \
+  results/n7-acceptance/k5-n7-cf4-dt0.05-states.npz \
+  results/n7-acceptance/vector-bridge-dt0.05.json
+```
+
+The direct runner's `run(..., events=...)` interface can be reused by a small wrapper for DOP853 evaluations at event-0 times `1±h`. This supplies the shifted raw F4c values needed to independently reconstruct the second derivative for each branch and each archived `h`; the existing archived residual alone is not used as a substitute.
+
+The commands above are the planned execution recipe, not a record of completed N7 acceptance. No N7 calculation was run while preparing this criteria note.
