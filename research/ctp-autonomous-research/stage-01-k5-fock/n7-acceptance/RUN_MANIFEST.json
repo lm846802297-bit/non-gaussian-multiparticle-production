@@ -1,0 +1,58 @@
+{
+  "run_id": "phase7-k5-n7-full-acceptance-20261205",
+  "status": "completed-local-numerical-acceptance",
+  "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
+  "source_branch": "validation/ctp-autonomous-research",
+  "target_branch": "main",
+  "parameters": {
+    "K": 5,
+    "Nmax": 7,
+    "basis_dimension": 31824,
+    "m": 1.0,
+    "L": 20.0,
+    "lambda0": 0.1,
+    "T": 1.0,
+    "events": [[1.0, 0.0], [0.5, 1.0], [-0.5, 2.0], [-1.0, 3.0]],
+    "cf4_max_steps": [0.1, 0.05],
+    "time_stencils": [0.00625, 0.003125, 0.0015625],
+    "dop853": {"rtol": 2e-10, "atol": 2e-12, "max_step": 0.1}
+  },
+  "pinned_sha256": {
+    "phase7_fast_ops.py": "0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8",
+    "phase7_batched_ctp.py": "556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91",
+    "phase7_forward_batched.py": "c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d",
+    "sd_residual.py": "07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef",
+    "ctp_sd_all_branches.py": "16d69c8729cd3a0d204359839796028adaba60873b19aaeac5e009b70aee10e3"
+  },
+  "archive": {
+    "path": "phase7-cutoff-scan-001.tar.xz",
+    "sha256": "e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87",
+    "native_output_manifest": "20/20 PASS",
+    "original_test_replay": "13/13 PASS"
+  },
+  "acceptance": {
+    "cross_method_relative_error_limit": 1e-3,
+    "single_vector_absolute_error_limit": 1e-12,
+    "all_16_branches": true,
+    "seven_primitive_moments": true,
+    "six_shifted_dop853_samples": true,
+    "existing_n7_dop853_baseline_reused": true,
+    "n6_acceptance_repeated": false
+  },
+  "bundle": {
+    "filename": "phase7-n7-acceptance-bundle.zip",
+    "sha256": "5b5b99801aca04926a85ed010ac04e5746b46ed0e355af162099fba47311f3b6",
+    "size_bytes": 29360128
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "logical_cpus": 5,
+    "memory_total_bytes": 6236819456,
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  }
+}
