@@ -76,3 +76,14 @@
 - The exact archived `tests/test_phase7.py` is absent from both the PR #8 branch and the autonomous-research branch; Git history for that path also contains no commit. The PR source manifest records `06243d6d1df12efc970aa07391104621aa0c8c1b09e3cd45f7acb7b00035af20`, while the existing archive reconciliation record identifies the archived test as `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. These remain distinct until the exact archived test bytes are restored.
 - Reused, without rerunning, the existing downstream evidence: the N6 CF4 verification record reports PASS; at CF4 dt=0.05 its maximum relative differences against independent DOP853 are 3.42e-8 for F4c and 3.40e-10 for the connected source, with a maximum relative difference 2.18e-7 across the seven signed primitive moments. The N7 audit remains archival and explicitly lacks independent 16-branch seven-moment data and a full N7 CF4 all-branch three-stencil/single-vector bridge.
 - No Phase-VII scientific propagation or numerical integration was rerun. PR #8 remains Draft pending exact test-file identity and complete original native-output/run-manifest/checksum reconciliation.
+
+
+## 2026-12-05 — Phase VII original archive committed and round-trip verified
+
+- Added the original 31,672-byte `phase7-cutoff-scan-001.tar.xz` to PR #8's Git tree as five contiguous byte-preserving Git blobs, with a machine-readable archive manifest and reassembly instructions.
+- Fetched all five blobs back from GitHub. Each chunk's byte length, raw SHA-256 and Git Blob SHA-1 matched the local original.
+- Reassembled the fetched chunks: 31,672 bytes; SHA-256 `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`, exact match to the uploaded original archive.
+- The archive contains 31 regular files and 32 TAR entries. Its source manifest passes 9/9 hashes and its native-output checksum list passes 20/20 hashes.
+- The exact archived `tests/test_phase7.py` is 6,593 bytes and hashes to `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. This is the authoritative archived test identity; the different `06243d6d...` value belongs to the earlier PR-side provenance manifest.
+- No Phase-VII numerical propagation, Hamiltonian evolution, or scientific integration was rerun.
+- PR #8 now contains the complete original archive and the three independently verified source modules in its Git tree. The archive-recovery task is complete; remaining work is PR review/merge and separate downstream scientific tasks.
