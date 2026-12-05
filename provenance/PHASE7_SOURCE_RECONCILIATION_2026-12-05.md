@@ -84,3 +84,20 @@ The run manifest confirms the base commit is `bbad28cd616b39afeac941200e777e06e7
 A fresh local test replay was attempted. The uploaded Phase-VII snapshot omits its two explicitly declared base dependencies, `src/sd_residual.py` and `src/ctp_sd_all_branches.py`, which are pinned to the above base commit and already exist in the repository history. The import therefore failed in the isolated extracted snapshot before the test cases ran. The archived test log remains the original recorded 13/13 PASS; it is not represented as a new local replay.
 
 The uploaded archive has been fully verified locally, but its contents are not yet committed into the PR #8 Git tree. PR #8 remains Draft until the exact test, raw outputs, run manifest, and checksum manifest are committed and fetched back from GitHub for round-trip verification.
+
+
+## 2026-12-05 GitHub archive transfer and round-trip verification — COMPLETE
+
+The original archive was committed to the PR #8 branch under `provenance/raw-archives/phase7-cutoff-scan-001/` as five binary Git blobs, plus `archive-manifest.json` and a reassembly README.
+
+- Original archive: 31,672 bytes; SHA-256 `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`.
+- All five chunks were fetched back from GitHub. For each chunk, byte length, raw SHA-256, and Git Blob SHA-1 match the local original.
+- Reassembly of the five fetched chunks yields 31,672 bytes and the exact original archive SHA-256.
+- The original archive contains 31 regular files (32 TAR entries).
+- The original source manifest passes 9/9 SHA-256 entries.
+- The original native-output checksum list passes 20/20 entries (17 result JSON files, run manifest, summary, and test output).
+- The exact archived test file is `tests/test_phase7.py`, 6,593 bytes, SHA-256 `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. The `06243d6d...` value in the PR-side provenance file is a different/stale manifest identity; the original archive's internal source manifest and native run record identify the test used by the archived 13/13 test run.
+- The exact original test source and all 20 native outputs are preserved byte-for-byte inside the committed archive. The archive is the canonical run snapshot.
+- No Phase-VII scientific propagation, Hamiltonian evolution, or numerical integration was rerun.
+
+The earlier paragraphs above that state the archive had not yet been transferred or that its digest could not be independently verified are historical checkpoints and are superseded by this completed transfer record.
