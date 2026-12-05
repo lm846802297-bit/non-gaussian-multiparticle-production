@@ -13,14 +13,12 @@ unchanged and do not close the current acceptance gate.
   manifests, the archive's test log and summary, as well as native cases.
 - All three optimized source files match both the archive manifest and
   the PR provenance. The Phase VI dependencies used in replay match the
-  two recorded Git blob IDs. The exact archived suite passed 13/13 tests
-  on replay; those tests are not a K=5 N=6 propagation result.
+  two recorded Git blob IDs. The original archived test-output file records 13/13 tests passed. This is the historical run record; no fresh test replay was performed during the archive-transfer task. These tests are not a K=5 N=6 propagation result.
 - Test identity note: the archived test file hashes to
   `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`
   as specified by the manifest inside the archive. The shorter PR
   provenance lists `06243d6d1df12efc970aa07391104621aa0c8c1b09e3cd45f7acb7b00035af20`
-  instead. The archive SHA pins exactly what was replayed; these test IDs
-  must not be treated as identical.
+  instead. The archive SHA pins the exact original run snapshot; the archived test hash is canonical for that run. The different PR-side hash is a stale, separate manifest identity.
 
 ## Evidence that carries forward
 
@@ -38,7 +36,7 @@ it compares the recovered optimized builders to the pinned Hamiltonian
 and independent sparse Wick product at K=5, N=6. It does not propagate
 states or establish independent composite-moment agreement.
 
-## Active gate
+## Active downstream validation gate — separate from original archive integration
 
 1. Recover the compact shared-prefix CF4/Chebyshev runner, its native
    configuration/manifest and any available K=5 N=6 state files. The
@@ -69,3 +67,10 @@ differences are 2.78e-17 for the interaction matrix and 1.67e-16 for the
 cubic matrix against the independent Wick construction. No matrix entry
 differs by more than 1e-14. These are operator checks, not propagated
 moments. The three exact restored builders are bundled for reuse.
+
+
+## Archive-transfer update — 2026-12-05
+
+The original Phase-VII archive has now been committed to PR #8 as five binary Git blobs. All five were fetched back from GitHub and passed byte-length, SHA-256 and Git Blob SHA-1 verification. Reassembly reproduced the original 31,672-byte archive SHA-256 exactly. The original archive's 9/9 source-manifest entries and 20/20 native-output checksums pass. The exact archived test identity is `3dffa0f...`; the historical `06243d6d...` PR-side value is a distinct stale manifest identity. The original test log records 13/13; this transfer did not rerun the tests.
+
+The downstream N6 CF4/Chebyshev and N7 audit work remains separate. The outstanding items listed under the active downstream validation gate are research tasks, not blockers to preserving the original Phase-VII run archive.
