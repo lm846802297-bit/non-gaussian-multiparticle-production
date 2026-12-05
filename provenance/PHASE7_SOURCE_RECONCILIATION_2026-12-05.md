@@ -38,3 +38,26 @@ The separate n6-acceptance and n7-archive-audit artifacts should be reviewed and
 ## Acceptance gate for PR #8
 
 Keep PR #8 Draft until the exact Phase-VII test file and the complete native-output/source archive are reconciled against the original archive manifest. The three source modules already present in validation/ctp-autonomous-research should be reused. No new calculation is authorized by this provenance update.
+
+
+## 2026-12-05 independent source verification and access result
+
+The three source files were fetched from the PR #8 branch in Base64 form, decoded, and independently SHA-256 hashed. Each result matches the Phase-VII source manifest and the same file's Git Blob SHA-1 matches the corresponding blob on the separate `validation/ctp-autonomous-research` branch.
+
+| File | Bytes | SHA-256 | Git Blob SHA-1 |
+|---|---:|---|---|
+| `src/phase7_fast_ops.py` | 4,397 | `0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8` | `7e96aa96e33d4a0c60061d56fa19ac6b2a68e04b` |
+| `src/phase7_forward_batched.py` | 6,957 | `c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d` | `8a3ca103e9e112a0bac309ba0f89f26f3b9bb55e` |
+| `src/phase7_batched_ctp.py` | 9,208 | `556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91` | `b8946995f38351ca21cc297af1af8a65eb120894` |
+
+Source recovery is complete. The original source modules are already present in PR #8; do not regenerate or rerun them.
+
+The archive is listed in Library as `/探索新研究方向/phase7-cutoff-scan-001.tar.xz`, size 31,672 bytes. A raw-byte materialization request returned the explicit error that this Project file has no authorized raw-byte materialization path. A search of the connected Google Drive found no duplicate. The recorded archive SHA-256 remains `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`, but it was not independently recomputed from raw bytes in this session.
+
+The exact archived `tests/test_phase7.py` is absent from both PR #8 and the autonomous-research branch; repository commit history for that path is empty. Preserve the two recorded test identities separately:
+- PR source manifest: `06243d6d1df12efc970aa07391104621aa0c8c1b09e3cd45f7acb7b00035af20`.
+- Existing archive reconciliation record: `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`.
+
+The Phase-VI dependencies are integrated into main: PR #6 merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`; PR #7 merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`. PR #8 correctly targets main and remains Draft.
+
+Existing downstream N6 acceptance and N7 audit results remain separate from the original Phase-VII archive. The N6 CF4 record reports PASS and has already been summarized in RESEARCH_LOG.md. The N7 audit still lacks independent seven signed primitive moments across all 16 branches and a full N7 CF4 all-branch three-stencil/single-vector bridge. No calculation was rerun during this reconciliation.
