@@ -61,3 +61,26 @@ The exact archived `tests/test_phase7.py` is absent from both PR #8 and the auto
 The Phase-VI dependencies are integrated into main: PR #6 merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`; PR #7 merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`. PR #8 correctly targets main and remains Draft.
 
 Existing downstream N6 acceptance and N7 audit results remain separate from the original Phase-VII archive. The N6 CF4 record reports PASS and has already been summarized in RESEARCH_LOG.md. The N7 audit still lacks independent seven signed primitive moments across all 16 branches and a full N7 CF4 all-branch three-stencil/single-vector bridge. No calculation was rerun during this reconciliation.
+
+
+## 2026-12-05 uploaded original archive verification
+
+The original `phase7-cutoff-scan-001.tar.xz` was uploaded to the conversation and inspected from its mounted raw bytes.
+
+- File size: 31,672 bytes.
+- SHA-256: `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`.
+- Result: exact match to the recorded archive digest.
+- XZ/tar read: PASS; 32 entries total (31 files and one directory).
+
+The original `provenance/phase7-source-manifest.txt` contains nine file identities. All nine extracted files match their recorded SHA-256 values, including the three optimized source modules and the exact archived test:
+`tests/test_phase7.py` = `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`.
+
+The original `results/phase7-cutoff-scan-001/SHA256SUMS.txt` contains 20 entries. All 20 files match their recorded SHA-256 values: 17 native result JSONs, `run-manifest.json`, `summary.json`, and `test-output.txt`. The original test output records 13/13 passing tests.
+
+This resolves the earlier test-hash discrepancy. The `06243d6d...` hash previously quoted in PR #8-side notes is stale; the archive and run manifest both identify the actual test file as `3dffa0f...`.
+
+The run manifest confirms the base commit is `bbad28cd616b39afeac941200e777e06e76879d8`, `main_modified=false`, and three tasks remain explicitly incomplete: K=5,Nmax=6 all-forward matched Fock; K=4,Nmax=6 all-16 CTP; K=6,Nmax=5 all-forward matched Fock. K=6,Nmax=4 is exploratory only; no continuum or infinite-volume limit is claimed.
+
+A fresh local test replay was attempted. The uploaded Phase-VII snapshot omits its two explicitly declared base dependencies, `src/sd_residual.py` and `src/ctp_sd_all_branches.py`, which are pinned to the above base commit and already exist in the repository history. The import therefore failed in the isolated extracted snapshot before the test cases ran. The archived test log remains the original recorded 13/13 PASS; it is not represented as a new local replay.
+
+The uploaded archive has been fully verified locally, but its contents are not yet committed into the PR #8 Git tree. PR #8 remains Draft until the exact test, raw outputs, run manifest, and checksum manifest are committed and fetched back from GitHub for round-trip verification.
