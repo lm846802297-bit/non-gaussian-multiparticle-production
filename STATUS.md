@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Current phase
 
-Phase IV–VI raw snapshots are preserved in the byte-verified Git archive merged by PR #19. Phase VI core source, tests, original environment, run manifest, and primary outputs are integrated into main by PR #6 (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`); two supplementary outputs remain unavailable. Phase VI-A is integrated by PR #7 (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`) with exact-byte provenance and a separate 6/6 independent regression replay. Phase VII PR #8 remains Draft: its three optimized source modules are present and reconciled, while the exact archived test identity and native-output/checksum archive remain outstanding. Existing downstream N6/N7 records are reused; no completed scientific calculation is rerun.
+Phase IV–VI raw snapshots are preserved in the byte-verified Git archive merged by PR #19. Phase VI core source, tests, original environment, run manifest, and primary outputs are integrated into main by PR #6 (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`); two supplementary outputs remain unavailable. Phase VI-A is integrated by PR #7 (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`) with exact-byte provenance and a separate 6/6 independent regression replay. Phase VII PR #8 remains Draft: its three optimized source modules are byte-verified; the uploaded original archive now passes its SHA-256, source-manifest 9/9, and native-output checksum 20/20 checks. The archived test identity is resolved at SHA-256 3dffa0f6...; the archive contents still need Git-tree transfer and GitHub round-trip verification. Existing downstream N6/N7 records are reused; no completed scientific calculation is rerun.
 
 ## Completed
 
@@ -92,7 +92,7 @@ PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`
 
 - Retain the explicit missing-file disposition for the two supplementary Phase-VI outputs (`all16-n8-hhalf.json` and `quick-n6.json`); they are not required by the 20-test regression suite.
 - Recover the exact historical theory-note revisions for the two Phase-IV run manifests; generated `.pyc` files are nonessential derived artifacts.
-- Complete the exact Phase-VII test-file and native-output/checksum reconciliation, verify the original archive from raw bytes, and then review PR #8 for merge. The three optimized source modules are already present.
+- Transfer the verified Phase-VII archive contents (exact test, 20 checksum-verified native outputs, run manifest, and checksum manifest) into the PR #8 Git tree, fetch them back, and verify their hashes. The original archive hash and all local manifest checks now pass.
 - Repeat the six-field source and SD-residual test for additional CTP contour assignments.
 - Increase momentum-mode cutoff and assess Kcut convergence; current Phase-IV calculations use Kcut=1.
 - Extend from selected configurations to a structured four-coordinate spacetime grid.
@@ -101,4 +101,4 @@ PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`
 
 ## Scientific status
 
-The Phase-IV/V/VI raw archive is byte-verified in main. Phase VI core and Phase VI-A provenance are integrated into main through PR #6 and PR #7; two supplementary Phase-VI outputs remain unavailable. The Phase-VI momentum-mode scan remains unconverged. PR #8 contains the three reconciled Phase-VII source modules, while the exact archived test identity and native-output/checksum archive remain open. The separate `validation/ctp-autonomous-research` branch preserves downstream K=5 N=6/N=7 records and audits. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
+The Phase-IV/V/VI raw archive is byte-verified in main. Phase VI core and Phase VI-A provenance are integrated into main through PR #6 and PR #7; two supplementary Phase-VI outputs remain unavailable. The Phase-VI momentum-mode scan remains unconverged. PR #8 contains the three reconciled Phase-VII source modules, while the verified archive contents still await Git-tree transfer and GitHub round-trip verification. The separate `validation/ctp-autonomous-research` branch preserves downstream K=5 N=6/N=7 records and audits. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
