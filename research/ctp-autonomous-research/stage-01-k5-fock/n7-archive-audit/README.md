@@ -164,3 +164,24 @@ The commands above are the planned execution recipe, not a record of completed N
 ### Primitive-moment ordering correction
 
 The N6 direct-runner source and its archived `direct-validation.json` define the seven primitive moments in the order `M33`, `M31:01`, `M31:02`, `M31:03`, `F2:23`, `F2:13`, `F2:12`. This is the convention used for N7 as well. The earlier shorthand that listed four M31 terms was incorrect and has been corrected above. The N6 validation record confirms 16 CTP labels and seven raw moments per label.
+
+
+### ChatGPT Linux workspace audit — 2026-12-05
+
+The current Linux workspace was inspected before any new propagation. The original Phase-VII archive is already extracted at `/mnt/data/phase7-full-extract`.
+
+Exact local source matches:
+- `phase7_fast_ops.py`: SHA-256 `0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8`, matching the Phase-VII source manifest.
+- `phase7_batched_ctp.py`: SHA-256 `556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91`, matching the Phase-VII source manifest.
+- `phase7_forward_batched.py`: SHA-256 `c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d`, matching the Phase-VII source manifest.
+
+Files still missing locally for the N7 acceptance run:
+- the exact current `src/sd_residual.py` (required Git blob `29139f6f8a35d3d874c401d240318ed2c8cadc40`; SHA-256 `07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef));
+- `gate_cf4.py` (Git blob `f24274db6dd012cb2850ff963ef0aee983556948`);
+- `direct_moments.py` (Git blob `43d5ec3a6c9f069fc7e33884e0743c2cbcd96b07`);
+- `verify_vector_mode.py` (Git blob `77574e300c84261d26d1e0120920e62a8a8dedf8`);
+- the exact archived `k5-n7.json` (Git blob `67db2603f65fdc0fdb3cc3be922a0a6e06cf5c35`).
+
+A similarly named local `src__sd_residual.py` is present, but its SHA-256 is `dc338ca5b07d50cd1328f02d44eab4be9f0c5966b919ecae1fd8769c4faa0eda`, which is not the pinned Phase-VII source identity. It is not substituted. The local Phase-VI `src__ctp_sd_all_branches.py` also has a different SHA-256 from the Phase-VII pinned CTP module.
+
+No N7 propagation was started. This avoids producing a numerically plausible output tied to the wrong operator source. The exact CF4/direct/bridge runners and the original N7 baseline JSON are still retrievable from the validation branch; only their byte-preserving transfer into the Linux working tree is outstanding.
