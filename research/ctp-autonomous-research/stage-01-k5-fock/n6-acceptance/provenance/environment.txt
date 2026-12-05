@@ -1,0 +1,32 @@
+Run date: 2026-12-05
+Execution environment: ChatGPT Linux container
+Python: 3.13.5
+NumPy: 2.3.5
+SciPy: 1.17.0
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Machine: x86_64
+Logical CPUs: 5
+CPU model and RAM: recorded from lscpu/free in environment command output; see RUN_MANIFEST.json
+CF4 run: OPENBLAS_NUM_THREADS unset; OMP_NUM_THREADS unset
+Independent DOP853 run: OPENBLAS_NUM_THREADS=1; OMP_NUM_THREADS=1
+CF4 parameters: K=5, Nmax=6, max steps 0.1 and 0.05; three time stencils 0.00625, 0.003125, 0.0015625
+DOP853 parameters: K=5, Nmax=6, rtol=2e-10, atol=2e-12, max_step=0.1
+--- uname
+Linux d525e0b6fbf8 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+--- lscpu
+Architecture:                            x86_64
+CPU(s):                                  5
+On-line CPU(s) list:                     0-4
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      5
+Socket(s):                               1
+NUMA node0 CPU(s):                       0-4
+--- memory
+               total        used        free      shared  buff/cache   available
+Mem:           5.8Gi       1.3Gi       4.3Gi        12Ki       536Mi       4.5Gi
+Swap:             0B          0B          0B
+--- versions
+3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+numpy 2.3.5
+scipy 1.17.0
