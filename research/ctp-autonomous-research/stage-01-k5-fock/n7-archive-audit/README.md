@@ -153,7 +153,7 @@ for h in (0.00625, 0.003125, 0.0015625):
             "runtime": result["runtime"],
         }
         path = outdir / f"f4c-shift-h{h:g}-{sign:+d}.json"
-        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\\n")
+        path.write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
 ```
 
 The wrapper is a planned driver; it has not been run in this environment.
