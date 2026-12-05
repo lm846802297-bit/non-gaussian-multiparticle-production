@@ -87,3 +87,13 @@
 - The exact archived `tests/test_phase7.py` is 6,593 bytes and hashes to `3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c`. This is the authoritative archived test identity; the different `06243d6d...` value belongs to the earlier PR-side provenance manifest.
 - No Phase-VII numerical propagation, Hamiltonian evolution, or scientific integration was rerun.
 - PR #8 now contains the complete original archive and the three independently verified source modules in its Git tree. The archive-recovery task is complete; remaining work is PR review/merge and separate downstream scientific tasks.
+
+
+## 2026-12-05 — Phase VII PR #8 merged to main
+
+- PR #8 merged to main at `d30ea311b1eaba5eb76060f675c15290a427577e`.
+- The five original archive chunks, archive manifest and reassembly instructions are now part of main.
+- GitHub round-trip verification passed for all five chunks; reassembly reproduced the original 31,672-byte archive and SHA-256 `e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87`.
+- The original archive's source manifest passes 9/9 and native-output checksum manifest passes 20/20. The exact archived test identity is `3dffa0f...`; the original test log records 13/13.
+- PR #8 integration did not rerun Phase-VII numerical propagation, Hamiltonian evolution or scientific integration.
+- Phase VII archive recovery is closed. The separate N6 CF4/Chebyshev and N7 audit remain downstream scientific validation records; higher-cutoff and continuum tasks remain open.

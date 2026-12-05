@@ -4,7 +4,7 @@ Last updated: 2026-12-05
 
 ## Current phase
 
-Phase IV–VI raw snapshots are preserved in the byte-verified Git archive merged by PR #19. Phase VI core source, tests, original environment, run manifest, and primary outputs are integrated into main by PR #6 (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`); two supplementary outputs remain unavailable. Phase VI-A is integrated by PR #7 (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`) with exact-byte provenance and a separate 6/6 independent regression replay. PR #8 now contains the original 31-file, 31,672-byte Phase VII archive in five byte-preserving Git blobs. All five blobs were fetched back from GitHub, individually verified, and reassembled to the exact original archive SHA-256. The original source manifest passes 9/9 and native-output checksums pass 20/20. The archived test identity is `3dffa0f6...`; downstream N6/N7 records are reused; no completed scientific calculation is rerun.
+Phase IV–VI raw snapshots are preserved in the byte-verified Git archive merged by PR #19. Phase VI core source, tests, original environment, run manifest, and primary outputs are integrated into main by PR #6 (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`); two supplementary outputs remain unavailable. Phase VI-A is integrated by PR #7 (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`) with exact-byte provenance and a separate 6/6 independent regression replay. Phase VII PR #8 is merged into main (merge commit `d30ea311b1eaba5eb76060f675c15290a427577e`). Its original 31-file, 31,672-byte archive is preserved in five byte-verified Git blobs; the original source manifest passes 9/9 and native-output checksums pass 20/20. No Phase-VII scientific calculation was rerun during the archive transfer.
 
 ## Completed
 
@@ -44,7 +44,7 @@ The earlier Git-blob mismatch audit correctly identified that current main-branc
 
 **Phase IV–VI Git archive integration is complete.** PR #19 merged the five byte-preserving archive chunks and manifest into main. All five chunks were fetched back from GitHub and matched their recorded byte lengths, raw SHA-256 values, and Git Blob SHA-1 values. Reassembly reproduced the 66,648-byte canonical archive with SHA-256 `16c5fc0dcb439b7e367036796cd98f9925f027856ec4c5d385ab8e075aa40271`; byte comparison and XZ integrity checks passed. Nine unique historical paths remain unavailable and are listed in the recovery record. No original checksums or numerical results were changed.
 
-PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`). PR #7 is merged to main (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`). PR #8 remains Draft; its source modules are restored, but the exact archived test file, native per-run outputs, and original checksum manifest still require reconciliation.
+PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`). PR #7 is merged to main (merge commit `66aa27f31e824348198a7abe58c340c15a23f0a7`). PR #8 is merged; its exact archived test, native per-run outputs, run manifest, and checksum manifest are preserved in the byte-verified archive.
 
 ## Phase VI — all-16 CTP and momentum-cutoff results
 
@@ -92,7 +92,7 @@ PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`
 
 - Retain the explicit missing-file disposition for the two supplementary Phase-VI outputs (`all16-n8-hhalf.json` and `quick-n6.json`); they are not required by the 20-test regression suite.
 - Recover the exact historical theory-note revisions for the two Phase-IV run manifests; generated `.pyc` files are nonessential derived artifacts.
-- Transfer the verified Phase-VII archive contents (exact test, 20 checksum-verified native outputs, run manifest, and checksum manifest) into the PR #8 Git tree, fetch them back, and verify their hashes. The original archive hash and all local manifest checks now pass.
+- Reuse the separate N6 CF4/Chebyshev acceptance and N7 archive-audit records when selecting the next scientific validation task; do not repeat completed runs.
 - Repeat the six-field source and SD-residual test for additional CTP contour assignments.
 - Increase momentum-mode cutoff and assess Kcut convergence; current Phase-IV calculations use Kcut=1.
 - Extend from selected configurations to a structured four-coordinate spacetime grid.
@@ -101,4 +101,4 @@ PR #6 is merged to main (merge commit `ea90774d5866150c22545a96f2e2c90f9d90863e`
 
 ## Scientific status
 
-The Phase-IV/V/VI raw archive is byte-verified in main. Phase VI core and Phase VI-A provenance are integrated into main through PR #6 and PR #7; two supplementary Phase-VI outputs remain unavailable. The Phase-VI momentum-mode scan remains unconverged. PR #8 contains the three reconciled Phase-VII source modules and the original 31-file archive in five byte-preserving Git blobs; GitHub readback and reassembly SHA-256 checks pass. The separate `validation/ctp-autonomous-research` branch preserves downstream K=5 N=6/N=7 records and audits. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
+The Phase-IV/V/VI raw archive is byte-verified in main. Phase VI core and Phase VI-A provenance are integrated into main through PR #6 and PR #7; two supplementary Phase-VI outputs remain unavailable. The Phase-VI momentum-mode scan remains unconverged. Phase VII is integrated through PR #8 (merge commit `d30ea311b1eaba5eb76060f675c15290a427577e`); its original archive and all internal source/native-output checksums are byte-verified. The separate `validation/ctp-autonomous-research` branch preserves downstream K=5 N=6/N=7 records and audits. Continuum and infinite-volume extrapolations and controlled 2PI/4PI closure comparisons remain open.
