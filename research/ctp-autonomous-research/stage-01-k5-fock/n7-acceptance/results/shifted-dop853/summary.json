@@ -1,0 +1,70 @@
+{
+  "K": 5,
+  "Nmax": 7,
+  "environment": {
+    "cpu_count": 5,
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "scipy": "1.17.0"
+  },
+  "method": "independent DOP853 chronological insertion paths",
+  "runner_sha256": "592de12d716f13668792e98ed90c410fb20de42955be61fdd2d74d165bf18e3b",
+  "samples": [
+    {
+      "file": "f4c-shift-h0.00625--1.json",
+      "h": 0.00625,
+      "sha256": "b245a2938952ae750e5225d4ab44507e22fd34dec2b1dd790e0118ca8b162ed9",
+      "sign": -1,
+      "wall_seconds": 143.17481690800014
+    },
+    {
+      "file": "f4c-shift-h0.00625-+1.json",
+      "h": 0.00625,
+      "sha256": "4a73c222ffb9db12a02ab4d8e85e2e3233749db5d6c2f07eddea5b4bd6ee20c2",
+      "sign": 1,
+      "wall_seconds": 22.44614427900069
+    },
+    {
+      "file": "f4c-shift-h0.003125--1.json",
+      "h": 0.003125,
+      "sha256": "4fadef992810e4acf642fbde3e0a79baa37fb41359537797fc52409d7ea280e3",
+      "sign": -1,
+      "wall_seconds": 21.67939306000062
+    },
+    {
+      "file": "f4c-shift-h0.003125-+1.json",
+      "h": 0.003125,
+      "sha256": "80310fb42c70db887b4e01af08f3e6defbdc9463bcddd4fa6012bb7f3e68c934",
+      "sign": 1,
+      "wall_seconds": 22.239055586000177
+    },
+    {
+      "file": "f4c-shift-h0.0015625--1.json",
+      "h": 0.0015625,
+      "sha256": "fd7b74a2db3550b5b6ccfd8ff1c723427594576f69fc3d829a83d68e75643cb8",
+      "sign": -1,
+      "wall_seconds": 22.55197208499976
+    },
+    {
+      "file": "f4c-shift-h0.0015625-+1.json",
+      "h": 0.0015625,
+      "sha256": "2f31766b738bd06361d6f0a1d7de57a9b2ee99d6a2929bedfce2b2c1ebf164a1",
+      "sign": 1,
+      "wall_seconds": 22.654236554999443
+    }
+  ],
+  "solver": {
+    "atol": 2e-12,
+    "max_step": 0.1,
+    "rtol": 2e-10
+  },
+  "stencils": [
+    0.00625,
+    0.003125,
+    0.0015625
+  ],
+  "total_wall_seconds": 254.7497082509999,
+  "wrapper_sha256": "2b16fb860e2bae60fd47ec27a036294fb7f865a462329008b05af2ce04b81571"
+}
