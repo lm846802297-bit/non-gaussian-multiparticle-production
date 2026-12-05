@@ -76,7 +76,7 @@ Six independent samples at \(t_1\pm h\) were generated for all 16 branches and s
 ## 5. Runtime and test replay
 - Python 3.13.5; NumPy 2.3.5; SciPy 1.17.0.
 - Linux 6.18.64, x86_64; AMD EPYC 9V74; 5 logical CPUs; 5.8 GiB RAM.
-- `OPENBLAS_NUM_THREADS` and `OMP_NUM_THREADS` were unset in the recorded run environment.
+- The CF4 native run record specifies `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. The independent DOP853 runner does not record these variables; the separate environment snapshot taken during provenance capture reports them unset.
 - Original Phase VII unit tests: 13/13 PASS; replay log is in `provenance/test-replay-20261205.txt`.
 - Native state checkpoints for both CF4 maximum steps are retained in the self-contained bundle as NPZ files.
 
