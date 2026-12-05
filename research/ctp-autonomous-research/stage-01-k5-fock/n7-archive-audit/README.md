@@ -25,9 +25,9 @@ fixed-cutoff solver comparison.
   the connected source. These are adjacent finite-cutoff displacements
   only, not error bounds or evidence of continuum convergence.
 
-**Open before acceptance at the N6 standard:** independent seven signed
-primitive moments for every branch (the existing N7 CF4 files retain the
-three products, not the separate factors); independent all-branch CF4
+**Open before acceptance at the N6 standard:** independent seven signed primitive moments for every branch: M33, M31_01,
+M31_02, M31_03, F2_23, F2_13, and F2_12 (the existing N7 CF4 files retain
+the three M31*F2 products, not the separate factors); independent all-branch CF4
 stencils and single-vector bridge at N7. The DOP853 N7 archive does not
 contain the shifted correlators needed to reconstruct d2F4c independently
 from its residual. Preserve the current data; do not rerun its existing
@@ -72,7 +72,7 @@ This is a strong all-forward cross-check. It does not provide the full 16-branch
 Reuse the N6-accepted runner and tests; parameterize them to K=5,Nmax=7. The acceptance target is:
 
 1. CF4/Chebyshev propagation for all 16 CTP branches at max steps 0.10 and 0.05, retaining the three time stencils already used in the DOP853 archive.
-2. Independent DOP853 evaluation of all seven signed primitive moments for all 16 branches (F2_12, F2_13, F2_23, M31_1, M31_2, M31_3, and M31_4), compared before forming cancellation-sensitive connected quantities.
+2. Independent DOP853 evaluation of all seven signed primitive moments for all 16 branches (M33, M31_01, M31_02, M31_03, F2_23, F2_13, and F2_12), compared before forming cancellation-sensitive connected quantities.
 3. N7 single-vector versus block-prefix bridge, with the same state and moment checks as the N6 acceptance.
 4. DOP853 shifted F4c samples at t1±h so the second derivative can be reconstructed independently from raw correlators, rather than relying only on the archived residual.
 
@@ -86,7 +86,7 @@ No new propagation or numerical integration was run during this re-audit.
 The N6 acceptance audit was read directly from `n6-acceptance/audit/gate_validation.json` and `n6-acceptance/direct/direct-validation.json`. The N7 gate will reuse these criteria without tightening them:
 
 1. **Fixed-cutoff cross-method checks:** relative error strictly below `1e-3` for F4c and the connected composite source in CF4-fine vs DOP853, CF4-fine vs independent direct, independent direct vs DOP853, and the final CF4 refinement.
-2. **Independent signed moments:** 16 CTP labels and seven raw moments per label. Preserve separate `F2_12,F2_13,F2_23,M31_1,M31_2,M31_3,M31_4` before forming cancellation-sensitive connected quantities.
+2. **Independent signed moments:** 16 CTP labels and seven raw moments per label. Preserve separate `M33,M31_01,M31_02,M31_03,F2_23,F2_13,F2_12` before forming cancellation-sensitive connected quantities.
 3. **Branch identities:** verify conjugation and latest-time relations for all seven primitive moments and the derived `F4c`, `M33`, and connected source.
 4. **Algebraic reconstruction:** require exact reconstruction of `F4`, raw products, and the connected source from the archived direct-run decomposition.
 5. **Single-vector bridge:** retain the N6 vector-vs-block state and moment assertions, each with absolute error below `1e-12`.
@@ -127,3 +127,8 @@ python research/ctp-autonomous-research/stage-01-k5-fock/n6-acceptance/cf4/verif
 The direct runner's `run(..., events=...)` interface can be reused by a small wrapper for DOP853 evaluations at event-0 times `1±h`. This supplies the shifted raw F4c values needed to independently reconstruct the second derivative for each branch and each archived `h`; the existing archived residual alone is not used as a substitute.
 
 The commands above are the planned execution recipe, not a record of completed N7 acceptance. No N7 calculation was run while preparing this criteria note.
+
+
+### Primitive-moment ordering correction
+
+The N6 direct-runner source and its archived `direct-validation.json` define the seven primitive moments in the order `M33`, `M31:01`, `M31:02`, `M31:03`, `F2:23`, `F2:13`, `F2:12`. This is the convention used for N7 as well. The earlier shorthand that listed four M31 terms was incorrect and has been corrected above. The N6 validation record confirms 16 CTP labels and seven raw moments per label.
