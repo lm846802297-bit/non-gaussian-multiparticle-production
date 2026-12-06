@@ -1,0 +1,133 @@
+{
+  "N5_vs_N6": {
+    "F4c": {
+      "N5_abs": 4.1558929608442874e-05,
+      "N6_abs": 4.1474129302410335e-05,
+      "absolute_change": 9.276672525237171e-08,
+      "relative_change_to_N6": 0.002236737137408221
+    },
+    "M33": {
+      "N5_abs": 0.003677382533162464,
+      "N6_abs": 0.0036774968193504336,
+      "absolute_change": 1.3568597171106964e-07,
+      "relative_change_to_N6": 3.6896285265866315e-05
+    },
+    "connected_composite_source": {
+      "N5_abs": 0.0036768948019101837,
+      "N6_abs": 0.0036770093953554057,
+      "absolute_change": 1.3576539918065692e-07,
+      "relative_change_to_N6": 3.692277733969031e-05
+    }
+  },
+  "N6_vs_N7_max_rel": {
+    "F2_kl_12": 2.6001416059296596e-10,
+    "F2_kl_13": 3.2242924066892697e-10,
+    "F2_kl_23": 1.5879976425646e-11,
+    "F4c": 3.0296972692056064e-05,
+    "M31_j1": 6.548243438180633e-06,
+    "M31_j2": 3.163977241877385e-05,
+    "M31_j3": 2.2517902138824708e-05,
+    "M33": 3.68264336506483e-06,
+    "connected_composite_source": 3.7266701148862883e-06
+  },
+  "SD": {
+    "0.05": {
+      "max_analytic_abs_residual": 4.926220955912387e-10,
+      "max_analytic_relative_residual": 7.989844300169882e-06,
+      "stencils": {
+        "0.0015625": {
+          "max_SD_relative_residual": 8.164667911584433e-06,
+          "max_fd_error_vs_analytic": 1.3574057164314356e-10,
+          "min_SD_scale": 5.147470770863108e-05
+        },
+        "0.003125": {
+          "max_SD_relative_residual": 1.3567449393544468e-05,
+          "max_fd_error_vs_analytic": 5.326906474088634e-10,
+          "min_SD_scale": 5.14743157746186e-05
+        },
+        "0.00625": {
+          "max_SD_relative_residual": 4.4573466360137365e-05,
+          "max_fd_error_vs_analytic": 2.128629804623045e-09,
+          "min_SD_scale": 5.147277883917005e-05
+        }
+      }
+    },
+    "0.1": {
+      "max_analytic_abs_residual": 4.926281119238805e-10,
+      "max_analytic_relative_residual": 7.989941878208488e-06,
+      "stencils": {
+        "0.0015625": {
+          "max_SD_relative_residual": 8.64034147693142e-06,
+          "max_fd_error_vs_analytic": 1.9417677664621978e-10,
+          "min_SD_scale": 5.147466486570956e-05
+        },
+        "0.003125": {
+          "max_SD_relative_residual": 1.3624944324582442e-05,
+          "max_fd_error_vs_analytic": 5.35660975363709e-10,
+          "min_SD_scale": 5.147430889989511e-05
+        },
+        "0.00625": {
+          "max_SD_relative_residual": 4.459832743054051e-05,
+          "max_fd_error_vs_analytic": 2.1299089805139543e-09,
+          "min_SD_scale": 5.147277643575716e-05
+        }
+      }
+    }
+  },
+  "cf4_step_refinement_max_rel": {
+    "F2_kl_12": 3.507136195108993e-12,
+    "F2_kl_13": 1.6798543382885382e-12,
+    "F2_kl_23": 5.516506530958783e-13,
+    "F4c": 4.955120264372236e-07,
+    "M31_j1": 3.2642763653090115e-06,
+    "M31_j2": 1.923185040165081e-06,
+    "M31_j3": 1.0855877368898784e-06,
+    "M33": 6.851444989322475e-09,
+    "connected_composite_source": 5.5424583739763146e-09
+  },
+  "cf4_vs_direct_max_rel": {
+    "0.05": {
+      "F2_kl_12": 2.498772413644854e-13,
+      "F2_kl_13": 2.328680976430686e-14,
+      "F2_kl_23": 1.4877364332987377e-14,
+      "F4c": 3.418679731102046e-08,
+      "M31_j1": 2.175058608133006e-07,
+      "M31_j2": 1.2743286930525223e-07,
+      "M31_j3": 7.173024489863349e-08,
+      "M33": 4.5169906189847794e-10,
+      "connected_composite_source": 3.3998874366005806e-10
+    },
+    "0.1": {
+      "F2_kl_12": 3.756521856392595e-12,
+      "F2_kl_13": 1.6820081566191877e-12,
+      "F2_kl_23": 5.646788651345012e-13,
+      "F4c": 5.296957466727481e-07,
+      "M31_j1": 3.4817779839262586e-06,
+      "M31_j2": 2.0506179144955535e-06,
+      "M31_j3": 1.157317834332628e-06,
+      "M33": 7.303139777274847e-09,
+      "connected_composite_source": 5.87965828101623e-09
+    }
+  },
+  "criteria": {
+    "SD_relative_residual_le_1e-3": true,
+    "cf4_ctp_identities_le_1e-12": true,
+    "cf4_step_refinement_le_1e-4": true,
+    "cf4_vs_direct_le_1e-3": true,
+    "direct_ctp_identities_le_1e-12": true,
+    "single_vector_bridge_le_1e-12": true
+  },
+  "fock_convergence": {
+    "N5_to_N6_plusplus_le_1e-3": false,
+    "N6_to_N7_all16_le_1e-3": true,
+    "classification": "not_yet_stable_at_1e-3",
+    "stable_at_1e-3": false
+  },
+  "single_vector_bridge": {
+    "max_moment_abs_error": 2.1138016631127878e-16,
+    "max_state_l2_error": 0.0,
+    "propagation_calls": {
+      "vector": 15
+    }
+  }
+}

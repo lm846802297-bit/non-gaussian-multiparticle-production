@@ -1,0 +1,14 @@
+Run environment for the K=5,Nmax=8 acceptance on 2026-12-05.
+Python: 3.13.5
+NumPy: 2.3.5
+SciPy: 1.17.0
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Machine: x86_64
+CPU: AMD EPYC 9V74 80-Core Processor (5 logical CPUs available to the container)
+Memory: 6,090,644 kB total (approximately 5.8 GiB)
+GPU: not available
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+MKL_NUM_THREADS=1
+
+Commands were run in the local Linux container. The K=5,Nmax=6 and K=5,Nmax=7 results were reused from their archived files; they were not recomputed.
