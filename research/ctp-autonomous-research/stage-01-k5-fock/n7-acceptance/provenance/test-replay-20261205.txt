@@ -1,0 +1,21 @@
+Phase VII original test-suite replay
+Command: PYTHONPATH=phase7-original/src python -m unittest discover -s phase7-original/tests -v
+
+test_batched_ctp_states_match_shared_prefix_tree (test_phase7.PhaseVIIValidation.test_batched_ctp_states_match_shared_prefix_tree) ... ok
+test_fast_cubic_matches_reference (test_phase7.PhaseVIIValidation.test_fast_cubic_matches_reference) ... ok
+test_fast_hamiltonian_matches_reference (test_phase7.PhaseVIIValidation.test_fast_hamiltonian_matches_reference) ... ok
+test_k1_to_k5_cutoff_scan_is_nonmonotonic (test_phase7.PhaseVIIValidation.test_k1_to_k5_cutoff_scan_is_nonmonotonic) ... ok
+test_k3_fock_convergence_n6_to_n7_all_branches (test_phase7.PhaseVIIValidation.test_k3_fock_convergence_n6_to_n7_all_branches) ... ok
+test_k3_n6_all_ctp_pass (test_phase7.PhaseVIIValidation.test_k3_n6_all_ctp_pass) ... ok
+test_k3_n7_all_ctp_pass (test_phase7.PhaseVIIValidation.test_k3_n7_all_ctp_pass) ... ok
+test_k3_n7_ctp_plusplus_matches_independent_all_forward_engine (test_phase7.PhaseVIIValidation.test_k3_n7_ctp_plusplus_matches_independent_all_forward_engine) ... ok
+test_k4_fock_convergence (test_phase7.PhaseVIIValidation.test_k4_fock_convergence) ... ok
+test_k4_time_stencil_stability (test_phase7.PhaseVIIValidation.test_k4_time_stencil_stability) ... ok
+test_k5_fock_cutoff_not_yet_fully_converged (test_phase7.PhaseVIIValidation.test_k5_fock_cutoff_not_yet_fully_converged) ... ok
+test_k6_n4_is_explicitly_exploratory (test_phase7.PhaseVIIValidation.test_k6_n4_is_explicitly_exploratory) ... ok
+test_phase_vi_k1_all_forward_reproduction (test_phase7.PhaseVIIValidation.test_phase_vi_k1_all_forward_reproduction) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.766s
+
+OK

@@ -1,0 +1,6 @@
+[25.5s] Hamiltonian/projected cubic built; independent paths started
+[29.7s] 4/16 signed assignments
+[30.9s] 8/16 signed assignments
+[30.9s] 12/16 signed assignments
+[30.9s] 16/16 signed assignments
+DONE 30.883548736572266 {'segments': 61, 'RHS': 9437, 'complete_unique_paths': 34, 'exact_reuse_of_complete_paths': 318}

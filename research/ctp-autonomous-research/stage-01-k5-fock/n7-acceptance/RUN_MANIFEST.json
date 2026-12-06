@@ -1,0 +1,182 @@
+{
+  "run_id": "phase7-k5-n7-full-acceptance-20261205",
+  "status": "completed-local-numerical-acceptance-pr-open",
+  "repository": "lm846802297-bit/non-gaussian-multiparticle-production",
+  "source_branch": "validation/ctp-autonomous-research",
+  "target_branch": "main",
+  "pr_branch": "validation/k5-n7-acceptance-main-20261205",
+  "parameters": {
+    "K": 5,
+    "Nmax": 7,
+    "basis_dimension": 31824,
+    "m": 1,
+    "L": 20,
+    "lambda0": 0.1,
+    "T": 1,
+    "events": [
+      [
+        1,
+        0
+      ],
+      [
+        0.5,
+        1
+      ],
+      [
+        -0.5,
+        2
+      ],
+      [
+        -1,
+        3
+      ]
+    ],
+    "cf4_max_steps": [
+      0.1,
+      0.05
+    ],
+    "time_stencils": [
+      0.00625,
+      0.003125,
+      0.0015625
+    ],
+    "dop853": {
+      "rtol": 2e-10,
+      "atol": 2e-12,
+      "max_step": 0.1
+    }
+  },
+  "inputs": {
+    "original_archive": {
+      "path": "provenance/phase7-cutoff-scan-001.tar.xz",
+      "bytes": 31672,
+      "sha256": "e8e720bcb253ddd9bfd657e42a0902226a5a2dbb07a81c3b39560f1bd78a8b87"
+    },
+    "phase7_input_config": {
+      "path": "inputs/phase7-cutoff-scan-001.json",
+      "sha256": "5cde2f9ba2ca1677898874b670878843c2f16ddeef098e71fc2a83591490d899"
+    },
+    "archived_k5_n7": {
+      "path": "inputs/k5-n7.json",
+      "git_blob_sha1": "67db2603f65fdc0fdb3cc3be922a0a6e06cf5c35",
+      "sha256": "897b1f2e4153d7b7ea53fadffada747b1481b8c7ced368f5b3bdb2aff5eb6d8e"
+    }
+  },
+  "sources": {
+    "src/phase7_fast_ops.py": {
+      "git_blob_sha1": "7e96aa96e33d4a0c60061d56fa19ac6b2a68e04b",
+      "sha256": "0daf7573ae92d7f16db3f50ae6f6720c4ed399a870eaaa9b6a37c9a6307bb4c8"
+    },
+    "src/phase7_batched_ctp.py": {
+      "git_blob_sha1": "b8946995f38351ca21cc297af1af8a65eb120894",
+      "sha256": "556131a16e55d1af80d3e2b9b345d50a84c910a97133c6c594df21b83409ee91"
+    },
+    "src/phase7_forward_batched.py": {
+      "git_blob_sha1": "8a3ca103e9e112a0bac309ba0f89f26f3b9bb55e",
+      "sha256": "c97a228745da7613ef95b5c6f585dd7f4d3fb29fb1161c9c0ee9c2b7e2ab558d"
+    },
+    "src/sd_residual.py": {
+      "git_blob_sha1": "29139f6f8a35d3d874c401d240318ed2c8cadc40",
+      "sha256": "07271361d953af17b2973ee3fd26b6dd637ae84da401b9bcea92a0e4dc8c4bef"
+    },
+    "src/ctp_sd_all_branches.py": {
+      "git_blob_sha1": "4a829bec5cf295032808ab28f13684d86bea5bea",
+      "sha256": "16d69c8729cd3a0d204359839796028adaba60873b19aaeac5e009b70aee10e3"
+    },
+    "source/gate_cf4.py": {
+      "git_blob_sha1": "f24274db6dd012cb2850ff963ef0aee983556948",
+      "sha256": "08990dab9f1deb71ab99e28be6f647b0a594947522636c1ca9fe5bdb947cc653",
+      "implementation_note": "Reconstructed Phase-VII-compatible CF4/Chebyshev adapter; not original recovered Phase VII code."
+    },
+    "source/direct_moments.py": {
+      "git_blob_sha1": "43d5ec3a6c9f069fc7e33884e0743c2cbcd96b07",
+      "sha256": "592de12d716f13668792e98ed90c410fb20de42955be61fdd2d74d165bf18e3b"
+    },
+    "source/verify_vector_mode.py": {
+      "git_blob_sha1": "77574e300c84261d26d1e0120920e62a8a8dedf8",
+      "sha256": "89df966c90cc40275596f60306307acf517a707d408d9329d2b074a038b49c80"
+    },
+    "source/test_phase7.py": {
+      "sha256": "3dffa0f668dc400b4fc76b39423c8d5f25773346b6a926db47dfc2059d02690c"
+    },
+    "inputs/phase7-cutoff-scan-001.json": {
+      "sha256": "5cde2f9ba2ca1677898874b670878843c2f16ddeef098e71fc2a83591490d899"
+    }
+  },
+  "acceptance": {
+    "cross_method_relative_error_limit": 0.001,
+    "single_vector_absolute_error_limit": 1e-12,
+    "all_16_branches": true,
+    "seven_primitive_moments": true,
+    "six_shifted_dop853_samples": true,
+    "existing_n7_dop853_baseline_reused": true,
+    "n6_acceptance_repeated": false
+  },
+  "test_replay": {
+    "command": "PYTHONPATH=phase7-original/src python -m unittest discover -s phase7-original/tests -v",
+    "result": "13/13 PASS",
+    "log": "provenance/test-replay-20261205.txt",
+    "dependency_restoration": "sd_residual.py and ctp_sd_all_branches.py restored from exact pinned Git blobs; SHA-256 verified"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "logical_cpus": 5,
+    "memory_total_bytes": 6236819456,
+    "cf4_runner_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    },
+    "independent_dop853_runner_environment": {
+      "status": "not recorded in native runner output",
+      "later_environment_snapshot": {
+        "OPENBLAS_NUM_THREADS": null,
+        "OMP_NUM_THREADS": null
+      }
+    }
+  },
+  "github_archive": {
+    "raw_json_outputs": [
+      "results/cf4-k5-n7.json",
+      "results/direct-k5-n7.json",
+      "results/n7-acceptance-analysis.json",
+      "results/vector-bridge-dt0.1.json",
+      "results/vector-bridge-dt0.05.json",
+      "results/shifted-dop853/summary.json",
+      "results/shifted-dop853/f4c-shift-h0.00625--1.json",
+      "results/shifted-dop853/f4c-shift-h0.00625-+1.json",
+      "results/shifted-dop853/f4c-shift-h0.003125--1.json",
+      "results/shifted-dop853/f4c-shift-h0.003125-+1.json",
+      "results/shifted-dop853/f4c-shift-h0.0015625--1.json",
+      "results/shifted-dop853/f4c-shift-h0.0015625-+1.json"
+    ],
+    "sources": [
+      "scripts/analyze_n7_acceptance.py",
+      "scripts/run_shifted_dop853.py",
+      "source/gate_cf4.py",
+      "source/direct_moments.py",
+      "source/verify_vector_mode.py",
+      "source/test_phase7.py"
+    ],
+    "provenance": [
+      "provenance/SHA256SUMS.txt",
+      "provenance/SHA256SUMS-sources.txt",
+      "provenance/test-replay-20261205.txt",
+      "provenance/environment.txt"
+    ],
+    "inputs": [
+      "inputs/k5-n7.json",
+      "inputs/phase7-cutoff-scan-001.json"
+    ]
+  },
+  "local_native_bundle": {
+    "filename": "phase7-n7-acceptance-bundle.zip",
+    "sha256": "5f9fc497f7672424a0359e35f9d9937d777343de77a4eb4aac9f3ce74a8587d5",
+    "size_bytes": 29322189,
+    "contents": "self-contained original archive, extracted source/test tree, exact runner dependencies, native JSON results, NPZ state checkpoints, logs, environment and SHA-256 manifests"
+  }
+}
